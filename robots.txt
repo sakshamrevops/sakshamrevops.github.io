@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sakshamrevops.github.io/sitemap.xml
