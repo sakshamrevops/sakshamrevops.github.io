@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sample GTM Strategy: SAP Implementation Partner | Saksham Sharma</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F9F8F6;--bg2:#F2EFE9;--bg3:#E8E4DC;--fg:#0E0D0B;--fg2:#46423C;--fg3:#8A857D;--fg4:#B5B0A8;--navy:#1B3A6B;--navylt:rgba(27,58,107,.08);--navydim:rgba(27,58,107,.14);--red:#8B1A1A;--div:rgba(14,13,11,.08);--sh:0 1px 3px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.04)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;line-height:1.15}
+.mono{font-family:'Space Grotesk',sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;z-index:10;background:rgba(249,248,246,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--div)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.brand{font:600 13px 'Space Grotesk',sans-serif}
+.meta{font:10px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.hero{padding:96px 0 72px;background:linear-gradient(155deg,#FAFAF8,#F5F1EB 55%,#EDE7DC)}
+.kicker{display:inline-block;font:600 10px 'Space Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);border:1px solid var(--navydim);background:var(--navylt);padding:6px 12px;margin-bottom:28px}
+.hero h1{font-size:clamp(38px,6.5vw,76px);font-weight:600;letter-spacing:-.03em;margin-bottom:24px}
+.hero h1 em{color:var(--navy)}
+.hero p{max-width:560px;font-size:15px;color:var(--fg2);margin-bottom:32px}
+.note-top{max-width:620px;font-size:12.5px;color:var(--fg2);background:#fff;border-left:2px solid var(--navy);padding:12px 16px;box-shadow:var(--sh)}
+.stats{display:flex;flex-wrap:wrap;border:1px solid var(--div);background:#fff;box-shadow:var(--sh);width:fit-content;margin-bottom:28px}
+.stat{padding:16px 26px;border-right:1px solid var(--div)}.stat:last-child{border:0}
+.stat b{display:block;font:700 24px 'Playfair Display',serif;color:var(--navy)}
+.stat span{font:10px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+section{padding:72px 0}
+section.alt{background:#fff}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:40px;font:10px 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--fg3)}
+.head b{color:var(--navy);font-weight:600}.head i{width:24px;height:1px;background:var(--div)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--div);box-shadow:var(--sh);padding:26px;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.card.dark{background:var(--navy);color:#fff;border-color:transparent}.card.dark p,.card.dark li{color:rgba(255,255,255,.75)}
+.tag{display:block;font:700 9px 'Space Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+.tag.red{color:var(--red)}.tag.blue{color:var(--navy)}
+.item{margin-bottom:22px}.item h4{font-size:13.5px;font-weight:600;margin-bottom:4px}.item p{font-size:12.5px;color:var(--fg3)}
+.bar{height:3px;background:var(--bg3);margin:6px 0 8px}.bar div{height:100%;background:linear-gradient(90deg,var(--red),#C43030)}
+.badge{display:inline-block;font:700 9px 'Space Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);border:1px solid var(--navydim);background:var(--navylt);padding:3px 8px;margin-bottom:10px}
+.card.dark .badge{color:#fff;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.1)}
+.card h3{font-size:21px;margin-bottom:6px}.card .sub{font:10px 'Space Grotesk',sans-serif;color:var(--fg3);margin-bottom:14px;letter-spacing:.08em}
+.card p{font-size:13px;color:var(--fg2);margin-bottom:12px}
+ul{list-style:none}li{font-size:12.5px;color:var(--fg2);margin-bottom:6px;padding-left:16px;position:relative}
+li::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--navy)}
+.card.dark li::before{background:rgba(255,255,255,.85)}
+.arch{display:grid;grid-template-columns:48px 1fr;gap:4px 18px;padding:20px 0;border-bottom:1px solid var(--div)}
+.arch:first-of-type{border-top:1px solid var(--div)}
+.arch .n{font:700 28px 'Playfair Display',serif;color:var(--navydim);grid-row:span 2}
+.arch h4{font-size:14px}.arch p{font-size:12.5px;color:var(--fg3)}
+.band{font-size:12.5px;color:var(--fg2);background:var(--bg2);border:1px solid var(--div);padding:18px 22px;margin-top:18px}
+.band b{color:var(--navy)}
+.proof .who{font:9px 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px}
+.proof .big{font:700 46px 'Playfair Display',serif;color:var(--navy);line-height:1;margin-bottom:6px}
+.proof h4{font-size:12.5px;font-weight:500;margin-bottom:6px}
+.days{display:inline-block;font:600 9px 'Space Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);background:var(--navylt);padding:4px 10px;margin-bottom:10px}
+footer{padding:56px 0;text-align:center;background:var(--bg2);font:11px/2 'Space Grotesk',sans-serif;color:var(--fg3)}
+footer a{color:var(--navy)}
+@media(max-width:860px){.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--div);width:100%}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><span class="brand">Saksham Sharma <span style="color:var(--fg3)">&times; SAP implementation partner (US)</span></span><span class="meta">Sample strategy &middot; client details anonymised</span></div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="kicker">Go-to-market strategy &middot; US outbound</span>
+  <h1>Restarting an SAP partner's <em>pipeline.</em></h1>
+  <p>The client had won Fortune 500 SAP engagements, but its outbound engine had broken. This is the diagnosis and rebuild plan I delivered to its founder: what failed, who to target, the system to build, and the first 30 days week by week.</p>
+  <div class="stats">
+    <div class="stat"><b>6 to 8</b><span>Weeks to live system</span></div>
+    <div class="stat"><b>2</b><span>Target verticals</span></div>
+    <div class="stat"><b>5</b><span>System layers</span></div>
+  </div>
+  <p class="note-top">Shared as a work sample. The client's name, people and pricing have been removed.</p>
+</div></div>
+
+<section><div class="wrap">
+  <div class="head"><b>01</b><i></i>Why outbound stalled</div>
+  <div class="g2">
+    <div>
+      <span class="tag red">The problem</span>
+      <div class="item"><h4>Sending domains suspended at registry level</h4><div class="bar"><div style="width:95%"></div></div><p>Every email appeared to send and every email landed in spam. The strategy had not failed: the infrastructure had.</p></div>
+      <div class="item"><h4>No intent filtering</h4><div class="bar"><div style="width:70%"></div></div><p>Emailing the whole SAP market, not the companies actively evaluating a migration now.</p></div>
+      <div class="item"><h4>Generic personalisation</h4><div class="bar"><div style="width:55%"></div></div><p>Mail merge at a six-figure price point reads like a vendor, not an advisor.</p></div>
+    </div>
+    <div>
+      <span class="tag blue">The fix</span>
+      <div class="item"><h4>Fresh domain infrastructure</h4><p>4 to 6 new domains, full SPF, DKIM and DMARC, and a 3-week warmup before any send.</p></div>
+      <div class="item"><h4>Intent-based lists</h4><p>Apollo lists enriched with Bombora intent data. Only companies showing buying signals enter a sequence.</p></div>
+      <div class="item"><h4>Researched first lines</h4><p>Claude API writes each opening line from the prospect's LinkedIn activity, company news and operating context.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="head"><b>02</b><i></i>Two target verticals</div>
+  <div class="g2">
+    <div class="card">
+      <span class="badge">Primary</span><h3>Manufacturing</h3><div class="sub mono">$50M to $1B revenue</div>
+      <p>The 2027 end of mainstream maintenance for SAP ECC gives buyers a hard, named deadline. Multi-plant operations with MRP, BOM and supply chain complexity fit the client's fixed-scope offer best.</p>
+      <ul><li>Hiring SAP roles or a VP IT</li><li>Running ECC 6.0 on-premise</li><li>Bombora intent on "ERP migration"</li></ul>
+      <p style="margin-top:12px;font-size:12px;color:var(--fg3)"><b>Contacts:</b> CIO, VP IT, SVP Operations; CFO for budget</p>
+    </div>
+    <div class="card">
+      <span class="badge">Secondary</span><h3>SaaS and tech</h3><div class="sub mono">$50M to $500M ARR</div>
+      <p>Later-stage SaaS companies outgrow Stripe and spreadsheets and need usage-based billing and revenue recognition that will pass an audit.</p>
+      <ul><li>Hiring a VP Finance or Controller after Series C</li><li>Talking about revenue recognition or billing automation</li><li>Bombora intent on subscription billing ERP</li></ul>
+      <p style="margin-top:12px;font-size:12px;color:var(--fg3)"><b>Contacts:</b> CFO, VP Finance, Head of RevOps; CTO for technical scope</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><b>03</b><i></i>The outbound architecture</div>
+  <div class="arch"><span class="n">01</span><h4>Infrastructure rebuild</h4><p>Fresh domains, 3 inboxes each, full authentication, 3-week Instantly warmup, burned domains retired, every list verified before sending.</p></div>
+  <div class="arch"><span class="n">02</span><h4>Intent-based ICP</h4><p>Apollo lists filtered by vertical and enriched with intent data in two steps, so only in-market accounts are contacted.</p></div>
+  <div class="arch"><span class="n">03</span><h4>AI-personalised email</h4><p>Claude API and n8n research each prospect and write the opening line. Sequences rotate across the full domain pool.</p></div>
+  <div class="arch"><span class="n">04</span><h4>LinkedIn foundation</h4><p>The founder's profile rebuilt around the migration deadline, so a buyer who checks him before replying finds credibility.</p></div>
+  <div class="arch"><span class="n">05</span><h4>Real-time intent monitoring</h4><p>LinkedIn monitored for live SAP pain signals. Those accounts move to priority outreach the same day.</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="head"><b>04</b><i></i>Three-phase rollout</div>
+  <div class="g3">
+    <div class="card dark"><span class="badge">Weeks 1 to 3</span><h3 style="font-size:16px;margin-bottom:14px">Infrastructure, lists and AI pipeline built in parallel</h3><ul><li>Domains live, warmup started</li><li>Intent enrichment and verification</li><li>LinkedIn rebuilt</li><li>AI pipeline tested on 50 accounts</li></ul></div>
+    <div class="card"><span class="badge">Weeks 4 to 5</span><h3 style="font-size:16px;margin-bottom:14px">First sends and calibration</h3><ul><li>Inbox placement verified</li><li>Manufacturing sequences live first</li><li>Replies analysed by persona</li><li>First qualified accounts in pipeline</li></ul></div>
+    <div class="card"><span class="badge">Weeks 6 to 8+</span><h3 style="font-size:16px;margin-bottom:14px">Full system at speed</h3><ul><li>All five layers running</li><li>Winning variants scaled</li><li>LinkedIn content building inbound</li><li>Third vertical added once two are calibrated</li></ul></div>
+  </div>
+  <div class="band"><b>On sequencing:</b> most agencies build infrastructure, then lists, then copy, one after another. Here they run in parallel, so the 3-week warmup is when the lists, the AI pipeline and LinkedIn are built.</div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><b>05</b><i></i>Comparable results I cited</div>
+  <div class="g3 proof">
+    <div class="card"><div class="who">MV3 Marketing</div><div class="big">$248K</div><h4>Pipeline in 60 days</h4><p>Claude API and n8n outbound with AI voice, SMS and email agents.</p></div>
+    <div class="card"><div class="who">Liquid Peak</div><div class="big">40</div><h4>Qualified meetings in month 1</h4><p>B2B outbound from a cold start, no warm network.</p></div>
+    <div class="card"><div class="who">Elev8 Media</div><div class="big">218</div><h4>Booked presentations in 30 days</h4><p>Apollo with AI personalisation.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="head"><b>06</b><i></i>The first 30 days</div>
+  <div class="g3">
+    <div class="card"><span class="days">Days 1 to 2</span><h3 style="font-size:16px;margin-bottom:8px">Infrastructure ordered</h3><p>Domains registered, DNS configured, inboxes provisioned, warmup started.</p></div>
+    <div class="card"><span class="days">Days 3 to 5</span><h3 style="font-size:16px;margin-bottom:8px">ICP list built</h3><p>Lists filtered by vertical, enriched with intent data and verified before any domain touches them.</p></div>
+    <div class="card"><span class="days">Days 5 to 10</span><h3 style="font-size:16px;margin-bottom:8px">AI pipeline and LinkedIn</h3><p>Personalisation pipeline tested on 50 accounts; founder profile rebuilt.</p></div>
+  </div>
+  <div class="band">Month 1 ends with the infrastructure live, the list verified, the pipeline tested and the first sequences running in week 4, into inboxes that actually receive mail. Optional add-ons proposed: personalised video and WhatsApp voice notes for accounts that don't reply to email.</div>
+</div></section>
+
+<footer><div class="wrap"><b style="color:var(--fg)">Saksham Sharma</b> &middot; CRM and revenue systems consultant<br><a href="proof.html">See more of my client work</a></div></footer>
+
+</body>
+</html>
