@@ -25,7 +25,7 @@
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @property --h{syntax:"<length>";inherits:true;initial-value:0px}
 @property --lift{syntax:"<length>";inherits:true;initial-value:0px}
-:root{--ink:#000;--ink2:#4a4a4a;--line:#e3e3e3;--accent:#2F5BEA;--accent-h:#2449C4;--on-accent:#fff;--stage:#EEF2FF;--on-stage:#0F1B3D;--logo:#2F5BEA;--ring:rgba(47,91,234,.35);--hl:rgba(47,91,234,.18);--soft:#F4F6FF;--deep:#0F1B3D;--side1:#2449C4;--side2:#1C3A9E;--side3:#142B78;--shadow:rgba(30,50,140,.28);--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
+:root{--ink:#000;--ink2:#4a4a4a;--body:#2b2b2b;--hover:#f2f2f2;--line:#e3e3e3;--accent:#2F5BEA;--accent-h:#2449C4;--on-accent:#fff;--stage:#EEF2FF;--on-stage:#0F1B3D;--logo:#2F5BEA;--ring:rgba(47,91,234,.35);--hl:rgba(47,91,234,.18);--soft:#F4F6FF;--deep:#0F1B3D;--side1:#2449C4;--side2:#1C3A9E;--side3:#142B78;--shadow:rgba(30,50,140,.28);--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
 :root[data-p=emerald]{--accent:#0E9F6E;--accent-h:#0B8459;--on-accent:#fff;--stage:#E9F6F0;--on-stage:#08372A;--logo:#0E9F6E;--ring:rgba(14,159,110,.35);--hl:rgba(14,159,110,.2);--soft:#F2FAF6;--deep:#08372A;--side1:#0B8459;--side2:#086B48;--side3:#055236;--shadow:rgba(8,80,55,.25);}
 :root[data-p=violet]{--accent:#6D4AFF;--accent-h:#5A38EE;--on-accent:#fff;--stage:#F1EEFF;--on-stage:#1D1147;--logo:#6D4AFF;--ring:rgba(109,74,255,.35);--hl:rgba(109,74,255,.18);--soft:#F7F5FF;--deep:#1D1147;--side1:#5A38EE;--side2:#4728C9;--side3:#341C9C;--shadow:rgba(60,30,160,.25);}
 :root[data-p=graphite]{--accent:#FD9800;--accent-h:#E58900;--on-accent:#111;--stage:#F4F4F2;--on-stage:#111;--logo:#111;--ring:rgba(17,17,17,.22);--hl:rgba(253,152,0,.35);--soft:#F7F7F5;--deep:#111;--side1:#E08700;--side2:#B86A00;--side3:#8F5200;--shadow:rgba(0,0,0,.18);}
@@ -35,8 +35,8 @@ main,footer,section,.stage{overflow-x:clip}
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
 html{scroll-padding-top:72px;scrollbar-color:var(--accent) #fff}
 body{margin:0;background:#fff;color:#000;font:400 17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-::selection{background:var(--accent);color:#000}
-:focus-visible{outline:3px solid #000;outline-offset:3px}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 h1,h2,h3{margin:0;font-weight:700;line-height:1.02;text-wrap:balance}
 p{margin:0}
@@ -58,15 +58,15 @@ table,.res,.vinyl,.count,.blk{font-variant-numeric:tabular-nums lining-nums}
 .sign{font-weight:800;font-stretch:118%;white-space:nowrap;text-decoration:none;margin-right:auto}
 .sign b{color:var(--accent)}
 .rail nav{display:flex;gap:2px}
-.rail nav a{font-size:14px;text-decoration:none;padding:9px 12px;border-radius:999px;color:var(--ink2);transition:background .3s,color .3s}
-.rail nav a:hover{background:#f2f2f2;color:#000}
+.rail nav a{font-size:14px;text-decoration:none;padding:9px 10px;white-space:nowrap;border-radius:999px;color:var(--ink2);transition:background .3s,color .3s}
+.rail nav a:hover{background:var(--hover);color:#000}
 .rail nav a[aria-current=true]{background:#000;color:#fff}
-@media(max-width:1080px){.rail nav{display:none}}
+@media(max-width:1200px){.rail nav{display:none}}
 
 /* tool index */
 .index{position:fixed;right:clamp(10px,1.4vw,22px);top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;gap:6px;padding:6px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px}
 .index a{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:9px;color:#000;transition:background .35s var(--ease),color .35s,transform .35s var(--ease)}
-.index a:hover{background:#f2f2f2}
+.index a:hover{background:var(--hover)}
 .index a.on{background:var(--accent);color:var(--on-accent);transform:scale(1.08)}
 .index .ic{width:20px;height:20px;display:block}
 .index .ic svg{width:100%;height:100%;display:block}
@@ -94,7 +94,7 @@ h1 .sub{display:block;font-size:clamp(20px,2.3vw,30px);font-weight:500;font-stre
 /* 3D gallery model */
 .model{position:relative;height:clamp(300px,40vw,580px);perspective:1800px;perspective-origin:50% 30%}
 .scene{position:absolute;inset:6% 4%;transform-style:preserve-3d;transform:rotateX(var(--rx,56deg)) rotateZ(var(--rz,-30deg)) scale(var(--s,.9));will-change:transform}
-.scene::before{content:"";position:absolute;inset:-3%;background:#fff;border:2px solid #e3e3e3;box-shadow:0 50px 90px -30px var(--shadow)}
+.scene::before{content:"";position:absolute;inset:-3%;background:#fff;border:2px solid var(--line);box-shadow:0 50px 90px -30px var(--shadow)}
 .blk{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--d);transform-style:preserve-3d;text-decoration:none;animation:rise 1.8s var(--ease) both;animation-delay:calc(.5s + var(--k)*.1s);transition:--lift .5s var(--ease)}
 @keyframes rise{from{--h:0px}to{--h:clamp(26px,3.6vw,54px)}}
 .blk .top{position:absolute;inset:3px;background:var(--accent);color:var(--on-accent);transform:translateZ(calc(var(--h) + var(--lift)));display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(6px,1vw,14px);transition:background .4s var(--ease),color .4s}
@@ -145,8 +145,7 @@ h1 .sub{display:block;font-size:clamp(20px,2.3vw,30px);font-weight:500;font-stre
 .st-title{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.1em}
 .st-title span{display:block;font-size:clamp(40px,7vw,116px);font-weight:800;font-stretch:125%;letter-spacing:-.04em;line-height:.95;transform:translateY(110%)}
 .st-res{font-size:clamp(18px,2vw,26px);max-width:34ch;opacity:0;line-height:1.3}
-.st-res .count{color:#000;font-weight:800;font-stretch:112%;font-size:1.5em;display:block;line-height:1.1}
-.st-res .count{color:var(--accent)}
+.st-res .count{color:var(--accent);font-weight:800;font-stretch:112%;font-size:1.5em;display:block;line-height:1.1}
 .st-line{font-size:15px;opacity:.7}
 
 /* rooms */
@@ -160,7 +159,7 @@ h1 .sub{display:block;font-size:clamp(20px,2.3vw,30px);font-weight:500;font-stre
 .vinyl span{color:var(--accent)}
 .story{margin:28px 0 0;font-size:16.5px}
 .story dt{font-weight:700;margin-top:16px}
-.story dd{margin:2px 0 0;color:#2b2b2b;max-width:46ch}
+.story dd{margin:2px 0 0;color:var(--body);max-width:46ch}
 .hangwall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.5vw,48px) clamp(20px,2.5vw,36px);align-items:start;perspective:1400px}
 .hang-single .hangwall{grid-template-columns:minmax(0,1fr);max-width:620px;justify-self:center;width:100%}
 .hang-salon .hangwall{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -169,15 +168,37 @@ h1 .sub{display:block;font-size:clamp(20px,2.3vw,30px);font-weight:500;font-stre
 .hang{all:unset;display:block;cursor:zoom-in;background:#fff;padding:clamp(8px,1vw,14px);border:1px solid var(--line);box-shadow:0 30px 60px -30px var(--shadow),0 2px 6px -2px rgba(0,0,0,.12);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
 .hang img{display:block;width:100%;height:auto}
 .hang:hover{transform:translateY(-4px) rotateX(2deg)}
-.hang:focus-visible{outline:3px solid #000;outline-offset:4px}
+.hang:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .label{display:grid;gap:1px;margin-top:14px;padding:10px 12px;border-left:0;background:var(--soft);color:#000;font-size:13.5px;line-height:1.45;max-width:34em}
 .label b{font-size:15px}
 .label .medium{color:var(--ink2)}
 .label .note{margin-top:4px}
 .how{margin:28px 0 0;padding:0;list-style:none;counter-reset:s}
-.how li{counter-increment:s;display:grid;grid-template-columns:2em 1fr;gap:8px;margin-top:12px;font-size:16px;color:#2b2b2b}
-.how li::before{content:counter(s);display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);font-weight:800;color:#000;font-size:14px}
+.how li{counter-increment:s;display:grid;grid-template-columns:2em 1fr;gap:8px;margin-top:12px;font-size:16px;color:var(--body)}
+.how li::before{content:counter(s);display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);font-weight:800;color:var(--on-accent);font-size:14px}
 .how b{color:#000}
+
+/* scope: structured engagement detail */
+.room-sc{max-width:1360px;margin-inline:auto;padding-inline:clamp(18px,4vw,56px) clamp(70px,7vw,96px)}
+.scope{margin-top:clamp(8px,2vw,24px);padding-top:clamp(28px,3vw,44px);border-top:1px solid var(--line);display:grid;gap:clamp(24px,3vw,40px)}
+.scope.incol{margin-top:0;padding-top:0;border-top:0}
+.mandate,.stack,.impact{margin:0;max-width:72ch;font-size:15px;line-height:1.55;color:var(--ink2)}
+.mandate{font-size:clamp(17px,1.4vw,19px);color:var(--body)}
+.mandate b,.stack b,.impact b{display:block;margin-bottom:4px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.facts li{padding:16px 16px 18px;background:var(--soft);border-top:3px solid var(--accent)}
+.facts b{display:block;font-size:clamp(26px,2.7vw,40px);font-weight:800;font-stretch:118%;letter-spacing:-.03em;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+.facts span{display:block;margin-top:10px;font-size:14px;line-height:1.35;color:var(--ink2)}
+.deliver{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(24px,3vw,44px)}
+.dg h4{margin:0 0 12px;font-size:17px;font-weight:700;font-stretch:108%;letter-spacing:-.01em;line-height:1.25}
+.dg h4 .n{margin-right:.5em;color:var(--accent);font-variant-numeric:tabular-nums}
+.dg ul{margin:0;padding:0;list-style:none}
+.dg li{position:relative;padding:8px 0 8px 18px;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--body)}
+.dg li::before{content:"";position:absolute;left:0;top:1.1em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.impact{padding:16px 18px;background:var(--soft);border-left:3px solid var(--accent);color:var(--body)}
+.walltext.tall{position:static}
+@media(max-width:380px){.facts b{font-size:clamp(20px,6.2vw,24px)}.st-title span{font-size:clamp(30px,10vw,40px)}}
+.walltext h2.long{font-size:clamp(22px,2.6vw,38px)}
 
 /* collection */
 .collection-head{padding:clamp(72px,9vw,128px) 0 clamp(24px,3vw,40px)}
@@ -200,12 +221,12 @@ h1 .sub{display:block;font-size:clamp(20px,2.3vw,30px);font-weight:500;font-stre
 
 table{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
 th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
-thead th{font-size:13px;font-weight:600;color:var(--ink2);border-bottom:2px solid #000;padding-top:0}
+thead th{font-size:13px;font-weight:600;color:var(--ink2);border-bottom:2px solid var(--ink);padding-top:0}
 tbody th{font-weight:700;white-space:nowrap}
-td{color:#2b2b2b}
+td{color:var(--body)}
 td.res{color:var(--accent);font-weight:700;font-stretch:108%}
 .creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:28px;padding:0;list-style:none}
-.creds li{padding:14px 0;border-top:1px solid #000;font-weight:600}
+.creds li{padding:14px 0;border-top:1px solid var(--ink);font-weight:600}
 .creds li span{display:block;font-weight:400;font-size:14.5px;color:var(--ink2)}
 .qas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:32px}
 .qa h3{font-size:21px;font-stretch:108%;letter-spacing:-.01em;line-height:1.2}
@@ -231,23 +252,25 @@ dialog::backdrop{background:rgba(255,255,255,.94)}
 dialog{box-shadow:0 40px 90px -30px var(--shadow);border:1px solid var(--line)}
 dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 .dbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 14px;font-size:14px}
-.dbar button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--accent);color:#000;font:700 14px Archivo,sans-serif;cursor:pointer}
+.dbar button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:700 14px Archivo,sans-serif;cursor:pointer}
 
 @media(max-width:960px){
  .entry,.room-in{grid-template-columns:minmax(0,1fr)}
  .walltext{position:static}
  .hang-salon .hangwall{grid-template-columns:repeat(2,minmax(0,1fr))}
  .creds{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
  .qas{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:900px){.room-in,.bay .wrap,.sect .wrap,.exit .wrap{padding-right:clamp(18px,4vw,56px)}body{padding-bottom:64px}}
+@media(max-width:900px){.room-in,.room-sc,.bay .wrap,.sect .wrap,.exit .wrap{padding-right:clamp(18px,4vw,56px)}body{padding-bottom:64px}}
 @media(max-width:600px){
  body{font-size:16px}
  .stage{height:190vh}.stage.light{height:150vh}
  .hangwall,.hang-salon .hangwall{grid-template-columns:minmax(0,1fr)}
  .creds{grid-template-columns:minmax(0,1fr)}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
  table thead{display:none}
- table tr{display:grid;padding:12px 0;border-bottom:1px solid #333}
+ table tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}
  table th,table td{border:0;padding:2px 0;white-space:normal}
  .blk .top b{font-size:11px}.blk .top em{display:none}
 }
@@ -267,7 +290,7 @@ dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 <body>
 <header class="rail"><div class="wrap">
 <a class="sign" href="#top">Saksham Sharma</a>
-<nav aria-label="Sections"><a href="#dashboards" data-room="dashboards">Dashboards</a><a href="#gienic" data-room="gienic">1 Gienic</a><a href="#gillespie" data-room="gillespie">2 Gillespie</a><a href="#kulu" data-room="kulu">3 Kulu</a><a href="#wadhwani" data-room="wadhwani">4 Wadhwani</a><a href="#outbound" data-room="outbound">5 Outbound</a><a href="#collection" data-room="collection">6 Collection</a><a href="#checklist" data-room="checklist">Checklist</a></nav>
+<nav aria-label="Sections"><a href="#dashboards" data-room="dashboards">Dashboards</a><a href="#gienic" data-room="gienic">1 Gienic</a><a href="#kulu" data-room="kulu">2 Kulu</a><a href="#adrian-magnus" data-room="adrian-magnus">3 Adrian</a><a href="#mynycdentist" data-room="mynycdentist">4 MyNYC</a><a href="#wadhwani" data-room="wadhwani">5 Wadhwani</a><a href="#outbound" data-room="outbound">6 Elev8</a><a href="#gillespie" data-room="gillespie">7 Gillespie</a><a href="#collection" data-room="collection">8 Collection</a><a href="#checklist" data-room="checklist">Checklist</a></nav>
 <a class="cta cta-sm" href="https://calendly.com/automation-ai-consultant-sharma/30min" target="_blank" rel="noopener">Book a call</a>
 </div></header>
 <aside class="index" aria-label="Tools in this portfolio"><a href="#bay-hubspot" data-tool="hubspot" aria-label="HubSpot"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg></span><span class="tip">HubSpot</span></a><a href="#gienic" data-tool="zoho" aria-label="Zoho"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.66 6.897a1.299 1.299 0 0 0-1.205.765l-.642 1.44-.062-.385A1.291 1.291 0 0 0 5.27 7.648l-4.185.678A1.291 1.291 0 0 0 .016 9.807l.678 4.18a1.293 1.293 0 0 0 1.27 1.087c.074 0 .143-.01.216-.017l4.18-.678c.436-.07.784-.351.96-.723l2.933 1.307a1.304 1.304 0 0 0 .988.026c.321-.12.575-.365.716-.678l.28-.629.038.276a1.297 1.297 0 0 0 1.455 1.103l3.712-.501a1.29 1.29 0 0 0 1.03.514h4.236c.713 0 1.29-.58 1.291-1.291V9.545c0-.712-.58-1.291-1.291-1.291h-4.236c-.079 0-.155.008-.23.022a1.309 1.309 0 0 0-.275-.288c-.275-.21-.614-.3-.958-.253l-4.197.571c-.155.021-.3.07-.432.14L9.159 7.01a1.27 1.27 0 0 0-.499-.113zm-.025.705c.077 0 .159.013.24.052l2.971 1.324c-.128.238-.18.508-.142.782l.357 2.596h.002l-.745 1.672a.59.59 0 0 1-.777.296l-3.107-1.385-.004-.041-.41-2.526L8.1 7.95a.589.589 0 0 1 .536-.348zm-3.159.733c.125 0 .245.039.343.112.13.09.21.227.237.382l.234 1.446-.56 1.259a1.27 1.27 0 0 0-.026.987c.12.322.364.575.678.717l.295.131a.585.585 0 0 1-.428.314l-4.185.678a.59.59 0 0 1-.674-.485l-.678-4.18a.588.588 0 0 1 .485-.674l4.185-.678c.03-.004.064-.01.094-.01zm11.705.09a.59.59 0 0 1 .415.173 1.287 1.287 0 0 0-.416.947v4.237c0 .033.003.065.005.097l-3.55.482a.586.586 0 0 1-.66-.502l-.191-1.403.899-2.017a1.29 1.29 0 0 0-.333-1.5l3.754-.51c.026-.004.051-.004.077-.004zm1.3.532h4.227c.326 0 .588.266.588.588v4.237a.589.589 0 0 1-.588.588h-4.237a.564.564 0 0 1-.12-.013c.47-.246.758-.765.684-1.318zm-5.988.309.254.113c.296.133.43.48.296.777l-.432.97-.207-1.465a.58.58 0 0 1 .09-.395zm5.39.538.453 3.325a.583.583 0 0 1-.453.65zM6.496 11.545l.17 1.052a.588.588 0 0 1-.293-.776zm3.985 4.344a.588.588 0 0 0-.612.603c0 .358.244.61.601.61a.582.582 0 0 0 .607-.608c0-.35-.242-.605-.596-.605zm5.545 0a.588.588 0 0 0-.612.603c0 .358.245.61.602.61a.582.582 0 0 0 .606-.608c0-.35-.24-.605-.596-.605zm-8.537.018a.047.047 0 0 0-.048.047v.085c0 .026.021.047.048.047h.52l-.623.9a.052.052 0 0 0-.009.027v.027c0 .026.021.047.048.047h.815a.047.047 0 0 0 .047-.047v-.085a.047.047 0 0 0-.047-.047h-.55l.606-.9a.05.05 0 0 0 .008-.026v-.028a.047.047 0 0 0-.047-.047zm5.303 0a.047.047 0 0 0-.047.047v1.086c0 .026.02.047.047.047h.135a.047.047 0 0 0 .047-.047v-.454h.545v.454c0 .026.02.047.047.047h.134a.047.047 0 0 0 .047-.047v-1.086a.047.047 0 0 0-.047-.047h-.134a.047.047 0 0 0-.047.047v.453h-.545v-.453a.047.047 0 0 0-.047-.047zm-2.324.164c.25 0 .372.194.372.425 0 .219-.109.425-.358.426-.242 0-.375-.197-.375-.419 0-.235.108-.432.36-.432zm5.545 0c.25 0 .372.194.372.425 0 .219-.108.425-.358.426-.242 0-.374-.197-.374-.419 0-.235.108-.432.36-.432z"/></svg></span><span class="tip">Zoho</span></a><a href="#bay-gohighlevel" data-tool="gohighlevel" aria-label="GoHighLevel"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.4" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" font-family="Archivo,sans-serif">HL</text></svg></span><span class="tip">GoHighLevel</span></a><a href="#bay-salesforce" data-tool="salesforce" aria-label="Salesforce"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.4" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" font-family="Archivo,sans-serif">SF</text></svg></span><span class="tip">Salesforce</span></a><a href="#bay-n8n" data-tool="n8n" aria-label="n8n"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6"/></svg></span><span class="tip">n8n</span></a><a href="#bay-make" data-tool="make" aria-label="Make"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.38 3.498c-.27 0-.511.19-.566.465L9.85 18.986a.578.578 0 0 0 .453.678l4.095.826a.58.58 0 0 0 .682-.455l2.963-15.021a.578.578 0 0 0-.453-.678l-4.096-.826a.589.589 0 0 0-.113-.012zm-5.876.098a.576.576 0 0 0-.516.318L.062 17.697a.575.575 0 0 0 .256.774l3.733 1.877a.578.578 0 0 0 .775-.258l6.926-13.781a.577.577 0 0 0-.256-.776L7.762 3.658a.571.571 0 0 0-.258-.062zm11.74.115a.576.576 0 0 0-.576.576v15.426c0 .318.258.578.576.578h4.178a.58.58 0 0 0 .578-.578V4.287a.578.578 0 0 0-.578-.576Z"/></svg></span><span class="tip">Make</span></a><a href="#bay-zapier" data-tool="zapier" aria-label="Zapier"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.157 0A4.151 4.151 0 0 0 0 4.161v15.678A4.151 4.151 0 0 0 4.157 24h15.682A4.152 4.152 0 0 0 24 19.839V4.161A4.152 4.152 0 0 0 19.839 0H4.157Zm10.61 8.761h.03a.577.577 0 0 1 .23.038.585.585 0 0 1 .201.124.63.63 0 0 1 .162.431.612.612 0 0 1-.162.435.58.58 0 0 1-.201.128.58.58 0 0 1-.23.042.529.529 0 0 1-.235-.042.585.585 0 0 1-.332-.328.559.559 0 0 1-.038-.235.613.613 0 0 1 .17-.431.59.59 0 0 1 .405-.162Zm2.853 1.572c.03.004.061.004.095.004.325-.011.646.064.937.219.238.144.431.355.552.609.128.279.189.582.185.888v.193a2 2 0 0 1 0 .219h-2.498c.003.227.075.45.204.642a.78.78 0 0 0 .646.265.714.714 0 0 0 .484-.136.642.642 0 0 0 .23-.318l.915.257a1.398 1.398 0 0 1-.28.537c-.14.159-.321.284-.521.355a2.234 2.234 0 0 1-.836.136 1.923 1.923 0 0 1-1.001-.245 1.618 1.618 0 0 1-.665-.703 2.221 2.221 0 0 1-.227-1.036 1.95 1.95 0 0 1 .48-1.398 1.9 1.9 0 0 1 1.3-.488Zm-9.607.023c.162.004.325.026.48.079.207.065.4.174.563.314.26.302.393.692.366 1.088v2.276H8.53l-.109-.711h-.065c-.064.163-.155.31-.272.439a1.122 1.122 0 0 1-.374.264 1.023 1.023 0 0 1-.453.083 1.334 1.334 0 0 1-.866-.264.965.965 0 0 1-.329-.801.993.993 0 0 1 .076-.431 1.02 1.02 0 0 1 .242-.363 1.478 1.478 0 0 1 1.043-.303h.952v-.181a.696.696 0 0 0-.136-.454.553.553 0 0 0-.438-.154.695.695 0 0 0-.378.086.48.48 0 0 0-.193.254l-.99-.144a1.26 1.26 0 0 1 .257-.563c.14-.174.321-.302.533-.378.261-.091.54-.136.82-.129.053-.003.106-.007.163-.007Zm4.384.007c.174 0 .347.038.506.114.182.083.34.211.458.374.257.423.377.911.351 1.406a2.53 2.53 0 0 1-.355 1.448 1.148 1.148 0 0 1-1.009.517c-.204 0-.401-.045-.582-.136a1.052 1.052 0 0 1-.48-.457 1.298 1.298 0 0 1-.114-.234h-.045l.004 1.784h-1.059v-4.713h.904l.117.805h.057c.068-.208.177-.401.328-.56a1.129 1.129 0 0 1 .843-.344h.076v-.004Zm7.559.084h.903l.113.805h.053a1.37 1.37 0 0 1 .235-.484.813.813 0 0 1 .313-.242.82.82 0 0 1 .39-.076h.234v1.051h-.401a.662.662 0 0 0-.313.008.623.623 0 0 0-.272.155.663.663 0 0 0-.174.26.683.683 0 0 0-.027.314v1.875h-1.054v-3.666Zm-17.515.003h3.262v.896L3.73 13.104l.034.113h1.973l.042.9H2.4v-.9l1.931-1.754-.045-.117H2.441v-.896Zm11.815 0h1.055v3.659h-1.055V10.45Zm3.443.684.019.016a.69.69 0 0 0-.351.045.756.756 0 0 0-.287.204c-.11.155-.174.336-.189.522h1.545c-.034-.526-.257-.787-.74-.787h.003Zm-5.718.163c-.026 0-.057 0-.083.004a.78.78 0 0 0-.31.053.746.746 0 0 0-.257.189 1.016 1.016 0 0 0-.204.695v.064c-.015.257.057.507.204.711a.634.634 0 0 0 .253.196.638.638 0 0 0 .314.061.644.644 0 0 0 .578-.265c.14-.223.204-.48.189-.74a1.216 1.216 0 0 0-.181-.711.677.677 0 0 0-.503-.257Zm-4.509 1.266a.464.464 0 0 0-.268.102.373.373 0 0 0-.114.276c0 .053.008.106.027.155a.375.375 0 0 0 .087.132.576.576 0 0 0 .397.11v.004a.863.863 0 0 0 .563-.182.573.573 0 0 0 .211-.457v-.14h-.903Z"/></svg></span><span class="tip">Zapier</span></a><a href="#outbound" data-tool="smartlead" aria-label="Smartlead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.4" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" font-family="Archivo,sans-serif">SL</text></svg></span><span class="tip">Smartlead</span></a></aside>
@@ -278,12 +301,12 @@ dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 <h1 id="title"><span class="ln">Saksham</span><span class="ln">Sharma</span><span class="sub">Revenue systems built in HubSpot, Zoho, GoHighLevel and Salesforce</span></h1>
 <div class="intro">
 <p>This is a walk through real client builds by Saksham Sharma, CEO of ScaleMax Marketingg LLP. Across <span class="fig">62+ CRM builds</span> (36+ HubSpot, 18 GoHighLevel, 8 Zoho), his systems manage <span class="fig">$27M in revenue</span> and have generated <span class="fig">$3.7M</span> for clients. Each room below is one client, with the result measured in that client's own CRM.</p>
-<div class="ctas"><a class="cta" href="https://calendly.com/automation-ai-consultant-sharma/30min" target="_blank" rel="noopener">Book a 30-minute call <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ghost" href="#checklist">See all 8 results</a></div>
+<div class="ctas"><a class="cta" href="https://calendly.com/automation-ai-consultant-sharma/30min" target="_blank" rel="noopener">Book a 30-minute call <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ghost" href="#checklist">See all 9 results</a></div>
 </div>
 </div>
 <div class="hero-r">
-<nav class="model" aria-label="Exhibition model: select a room"><div class="scene" id="scene"><a class="blk" href="#gienic" data-room="gienic" style="--x:0.75%;--y:1.25%;--w:49.25%;--d:58.75%;--k:0"><span class="top"><b>1 Gienic</b><em>$140K MRR</em></span><span class="fr"></span><span class="rt"></span></a><a class="blk" href="#gillespie" data-room="gillespie" style="--x:50.0%;--y:1.25%;--w:24.625%;--d:29.166666666666668%;--k:1"><span class="top"><b>2 Gillespie</b><em>$4.5M tracked</em></span><span class="fr"></span><span class="rt"></span></a><a class="blk" href="#kulu" data-room="kulu" style="--x:74.625%;--y:1.25%;--w:24.625%;--d:58.75%;--k:2"><span class="top"><b>3 Kulu</b><em>$2.6M pipeline</em></span><span class="fr"></span><span class="rt"></span></a><a class="blk" href="#wadhwani" data-room="wadhwani" style="--x:50.0%;--y:30.416666666666668%;--w:24.625%;--d:29.583333333333336%;--k:3"><span class="top"><b>4 Wadhwani</b><em>120,000 records</em></span><span class="fr"></span><span class="rt"></span></a><a class="blk" href="#outbound" data-room="outbound" style="--x:0.75%;--y:60.0%;--w:49.25%;--d:38.75%;--k:4"><span class="top"><b>5 Outbound</b><em>218 meetings</em></span><span class="fr"></span><span class="rt"></span></a><a class="blk" href="#collection" data-room="collection" style="--x:50.0%;--y:60.0%;--w:24.625%;--d:38.75%;--k:5"><span class="top"><b>6 Collection</b><em>30 more builds</em></span><span class="fr"></span><span class="rt"></span></a><a class="blk" href="#checklist" data-room="checklist" style="--x:74.625%;--y:60.0%;--w:24.625%;--d:38.75%;--k:6"><span class="top"><b>Checklist</b><em>8 results</em></span><span class="fr"></span><span class="rt"></span></a></div></nav>
-<div class="model-cap"><span>The exhibition, in miniature. Select a room.</span><span>41 works</span></div>
+<nav class="model" aria-label="Exhibition model: select a room"><div class="scene" id="scene"><a class="blk" href="#gienic" data-room="gienic" style="--x:0.75%;--y:1.25%;--w:65.25%;--d:31.5%;--k:0"><span class="top"><b>1 Gienic</b><em>$140K MRR</em></span><span class="fr"></span><span class="rt"></span></a><a class="blk" href="#kulu" data-room="kulu" style="--x:67.25%;--y:1.25%;--w:32.0%;--d:31.5%;--k:1"><span class="top"><b>2 Kulu</b><em>~23 users</em></span><span class="fr"></span><span class="rt"></span></a><a class="blk" href="#adrian-magnus" data-room="adrian-magnus" style="--x:0.75%;--y:34.0%;--w:32.0%;--d:31.5%;--k:2"><span class="top"><b>3 Adrian</b><em>$276K revenue</em></span><span class="fr"></span><span class="rt"></span></a><a class="blk" href="#mynycdentist" data-room="mynycdentist" style="--x:34.0%;--y:34.0%;--w:32.0%;--d:31.5%;--k:3"><span class="top"><b>4 MyNYC</b><em>~80% automated</em></span><span class="fr"></span><span class="rt"></span></a><a class="blk" href="#wadhwani" data-room="wadhwani" style="--x:67.25%;--y:34.0%;--w:32.0%;--d:31.5%;--k:4"><span class="top"><b>5 Wadhwani</b><em>3.74M records</em></span><span class="fr"></span><span class="rt"></span></a><a class="blk" href="#outbound" data-room="outbound" style="--x:0.75%;--y:66.75%;--w:32.0%;--d:32.0%;--k:5"><span class="top"><b>6 Elev8</b><em>218 booked</em></span><span class="fr"></span><span class="rt"></span></a><a class="blk" href="#gillespie" data-room="gillespie" style="--x:34.0%;--y:66.75%;--w:32.0%;--d:32.0%;--k:6"><span class="top"><b>7 Gillespie</b><em>$4.5M tracked</em></span><span class="fr"></span><span class="rt"></span></a><a class="blk" href="#collection" data-room="collection" style="--x:67.25%;--y:66.75%;--w:32.0%;--d:15.5%;--k:7"><span class="top"><b>8 Collection</b><em>30 more builds</em></span><span class="fr"></span><span class="rt"></span></a><a class="blk" href="#checklist" data-room="checklist" style="--x:67.25%;--y:83.25%;--w:32.0%;--d:15.5%;--k:8"><span class="top"><b>Checklist</b><em>9 results</em></span><span class="fr"></span><span class="rt"></span></a></div></nav>
+<div class="model-cap"><span>The exhibition, in miniature. Select a room.</span><span>43 works</span></div>
 </div>
 </section>
 
@@ -303,7 +326,7 @@ dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 <div class="st-copy">
 <span class="st-num">Room 1</span>
 <span class="st-title"><span>Gienic</span></span>
-<span class="st-res"><b class="count" data-pre="$" data-n="140" data-dec="0" data-suf="K">$140K</b> in monthly recurring revenue recovered in 60 days</span>
+<span class="st-res"><b class="count" data-pre="$" data-n="140" data-dec="0" data-suf="K">$140K</b> in monthly recurring revenue recovered within 90 days</span>
 
 </div>
 </div>
@@ -312,9 +335,9 @@ dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 <div class="room-in">
 <header class="walltext">
 <h2 id="gienic-h" class="rv"><span class="rn">1</span>Gienic</h2>
-<p class="sector rv">B2B manufacturer · Zoho CRM, Zoho Analytics, Zoho Flow, Deluge</p>
-<p class="vinyl rv"><span>$140K in monthly recurring revenue recovered in 60 days</span></p>
-<dl class="story rv"><dt>The problem</dt><dd>Revenue had been falling for months and nobody on the sales team could say why.</dd><dt>The build</dt><dd>The lifecycle data showed three causes: high-value customers gone quiet, stalled deals past their close window, and early churn in active accounts. The build added live retention lists, a daily win-back classifier, order-to-deal automation, and Zoho Analytics dashboards leadership now checks every week.</dd></dl>
+<p class="sector rv">B2B medical supplies wholesaler · Zoho One, WooCommerce, Xero</p>
+<p class="vinyl rv"><span>$140K in monthly recurring revenue recovered within 90 days</span></p>
+<dl class="story rv"><dt>The problem</dt><dd>Customer records, orders, inventory, sales, fulfilment, support and marketing needed tighter coordination, and the e-commerce channel needed processes built for repeat purchasing and revenue retention.</dd><dt>The build</dt><dd>Zoho One became the single operating environment: CRM, Inventory, Campaigns, SalesIQ and Flow connected to WooCommerce and Xero, about 80 workflows, 75,000 cleaned customer and company records, and live lists that show which customers are slipping.</dd></dl>
 </header>
 <div class="hangwall"><figure class="work rv lead">
 <button type="button" class="hang" aria-label="View full size: Sales and orders dashboard"><picture><source type="image/avif" srcset="imgo/zoho-sales-800.avif 800w, imgo/zoho-sales-1400.avif 1400w" sizes="(max-width:960px) 92vw, 760px"><img src="imgo/zoho-sales-1400.webp" srcset="imgo/zoho-sales-800.webp 800w, imgo/zoho-sales-1400.webp 1400w" sizes="(max-width:960px) 92vw, 760px" width="1400" height="509" alt="Sales and orders dashboard: Month-on-month KPI cards, sales trend and revenue by region." loading="lazy" decoding="async" data-full="imgo/zoho-sales-1400.webp"></picture></button>
@@ -333,46 +356,20 @@ dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 <figcaption class="label"><b>Order to deal</b><span class="medium">Zoho Flow</span><span class="note">Each WooCommerce order becomes a CRM deal, after a duplicate check.</span></figcaption>
 </figure></div>
 </div>
-</section><div class="stage dark" data-stage="gillespie" data-tool="hubspot" aria-hidden="true">
-<div class="pin">
-<div class="rings"><i></i><i></i><i></i></div>
-<div class="logo3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg></div>
-<div class="orbit"><span class="orb" style="--i:0;--n:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6"/></svg></span></div>
-<div class="st-copy">
-<span class="st-num">Room 2</span>
-<span class="st-title"><span>Gillespie Landscape</span></span>
-<span class="st-res"><b class="count" data-pre="$" data-n="4.5" data-dec="1" data-suf="M">$4.5M</b> in pipeline tracked, first call to finished job</span>
-
+<div class="room-sc">
+<div class="scope">
+<p class="mandate rv"><b>Mandate</b>Use Zoho One as the central business operating environment, optimise the existing processes and build connected data, systems, workflows and revenue operations around the teams responsible for commerce and customer delivery.</p>
+<ul class="facts rv" style="--c:6"><li><b>$488K</b><span>total company revenue over 90 days</span></li><li><b>$110K</b><span>new revenue contribution associated with the systems</span></li><li><b>$140K</b><span>monthly recurring revenue recovered within 90 days</span></li><li><b>75,000</b><span>customer and company records cleaned</span></li><li><b>47,000</b><span>deals cleaned and structured</span></li><li><b>29,000</b><span>orders reconciled</span></li></ul>
+<div class="deliver">
+<div class="dg rv"><h4><span class="n">01</span>Zoho One operating environment</h4><ul><li>Configured Zoho CRM, Campaigns, Inventory, SalesIQ, email, documents, phone and ticketing as one connected system.</li><li>Optimised workflows and ownership across Sales, Sales Support, Customer Service, Inventory, Order Operations, Fulfilment coordination and Marketing.</li><li>Wrote cross-functional SOPs and handoffs, with task and status visibility.</li><li>Built custom Zoho structures for vendor records.</li><li>Implemented about 80 workflows connecting departmental processes and order activity.</li></ul></div>
+<div class="dg rv"><h4><span class="n">02</span>Commerce, inventory and data</h4><ul><li>Integrated WooCommerce with Zoho through APIs, webhooks and Zoho Flow.</li><li>Synced the WooCommerce inventory plugin with Zoho Inventory.</li><li>Cleaned and reconciled 75,000 customer and company records, 47,000 deals and 29,000 orders, with duplicate checks after cleanup.</li><li>Restructured inventory, vendor, product, cost, markup and profit data and linked it to customers, orders and transactions.</li><li>Established live data synchronisation across the connected environment.</li></ul></div>
+<div class="dg rv"><h4><span class="n">03</span>Orders, support and finance</h4><ul><li>Designed order-lifecycle workflows from order creation to fulfilment coordination and completion.</li><li>Automated eligible smaller orders while leaving larger wholesale orders to manual handling.</li><li>Built a Zoho ticketing system for Sales Support, with returns, cancellations and refunds flowing from it.</li><li>Integrated Xero data for finance visibility and reporting.</li></ul></div>
+<div class="dg rv"><h4><span class="n">04</span>Revenue operations and customer lifecycle</h4><ul><li>Redesigned sales pipelines and separated the motions for automated customers and corporate clients.</li><li>Connected outbound prospecting and enrichment tools to Zoho.</li><li>Segmented customers by geography, region, order value and buying patterns.</li><li>Built custom functions and live lists for declining order value, quiet customers, account priority and cross-sell and upsell opportunities.</li><li>Ran email and SMS programs for retention, reactivation, replenishment, repeat purchase and upsell.</li><li>Built abandoned-cart recovery through webhooks and Zoho Flow.</li><li>Added lifetime value visibility and account-health prioritisation.</li></ul></div>
+<div class="dg rv"><h4><span class="n">05</span>Intelligence and enablement</h4><ul><li>Customer, product and sales dashboards across the Zoho environment.</li><li>Custom functions and calculated fields for purchase behaviour, customer health, order-value decline and retention opportunities.</li><li>Live lists and account context for Sales and Marketing.</li><li>Campaign and channel reporting for sales and marketing attribution.</li></ul></div>
 </div>
+<p class="stack rv"><b>Stack</b>Zoho One, Zoho CRM, Campaigns, Inventory, SalesIQ, Zoho Flow, WooCommerce, Xero, APIs, webhooks, custom functions, email and SMS platforms.</p>
+<p class="impact rv"><b>Reported outcomes</b>The $110K and $140K figures were supported by the email and SMS programs, sales enablement, enrichment and prioritisation, cross-sell and upsell processes, workflow automation, conversion improvements and reorder mechanisms. The company recorded $488K in total revenue over the same 90 days.</p>
 </div>
-</div>
-<section class="room hang-duo" id="gillespie" data-tools="hubspot,n8n" aria-labelledby="gillespie-h">
-<div class="room-in">
-<header class="walltext">
-<h2 id="gillespie-h" class="rv"><span class="rn">2</span>Gillespie Landscape</h2>
-<p class="sector rv">Design-build landscaping · HubSpot, JobTread, n8n</p>
-<p class="vinyl rv"><span>$4.5M in pipeline tracked from first call to finished job</span></p>
-<dl class="story rv"><dt>The problem</dt><dd>Leads, designs and construction jobs lived in separate tools, so deals stalled in the handoff between sales and the build crew.</dd><dt>The build</dt><dd>An 11-stage HubSpot pipeline with required fields at each stage, a two-way n8n sync that creates the JobTread customer, location and job the moment a deal is ready to build, and dashboards for win rate and deal velocity.</dd></dl>
-</header>
-<div class="hangwall"><figure class="work rv lead">
-<button type="button" class="hang" aria-label="View full size: Gated sales pipeline"><picture><source type="image/avif" srcset="imgo/hs-pipeline-800.avif 800w, imgo/hs-pipeline-1400.avif 1400w" sizes="(max-width:960px) 92vw, 760px"><img src="imgo/hs-pipeline-1400.webp" srcset="imgo/hs-pipeline-800.webp 800w, imgo/hs-pipeline-1400.webp 1400w" sizes="(max-width:960px) 92vw, 760px" width="1400" height="784" alt="Gated sales pipeline: Stage probabilities and conditional required properties at every step." loading="lazy" decoding="async" data-full="imgo/hs-pipeline-1400.webp"></picture></button>
-<figcaption class="label"><b>Gated sales pipeline</b><span class="medium">HubSpot</span><span class="note">Stage probabilities and conditional required properties at every step.</span></figcaption>
-</figure><figure class="work rv ">
-<button type="button" class="hang" aria-label="View full size: Sales dashboard"><picture><source type="image/avif" srcset="imgo/gil-sales-800.avif 800w, imgo/gil-sales-1400.avif 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px"><img src="imgo/gil-sales-1400.webp" srcset="imgo/gil-sales-800.webp 800w, imgo/gil-sales-1400.webp 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px" width="1400" height="1117" alt="Sales dashboard: $4.1M in new pipeline created, deals by stage, won and lost by month." loading="lazy" decoding="async" data-full="imgo/gil-sales-1400.webp"></picture></button>
-<figcaption class="label"><b>Sales dashboard</b><span class="medium">HubSpot</span><span class="note">$4.1M in new pipeline created, deals by stage, won and lost by month.</span></figcaption>
-</figure><figure class="work rv ">
-<button type="button" class="hang" aria-label="View full size: HubSpot to JobTread sync"><picture><source type="image/avif" srcset="imgo/n8n-jobtread-800.avif 800w, imgo/n8n-jobtread-1400.avif 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px"><img src="imgo/n8n-jobtread-1400.webp" srcset="imgo/n8n-jobtread-800.webp 800w, imgo/n8n-jobtread-1400.webp 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px" width="1400" height="695" alt="HubSpot to JobTread sync: A deal ready for construction creates the JobTread customer, location and job, then writes back." loading="lazy" decoding="async" data-full="imgo/n8n-jobtread-1400.webp"></picture></button>
-<figcaption class="label"><b>HubSpot to JobTread sync</b><span class="medium">n8n</span><span class="note">A deal ready for construction creates the JobTread customer, location and job, then writes back.</span></figcaption>
-</figure><figure class="work rv ">
-<button type="button" class="hang" aria-label="View full size: Live jobs in JobTread"><picture><source type="image/avif" srcset="imgo/gil-jobtread-800.avif 800w, imgo/gil-jobtread-1400.avif 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px"><img src="imgo/gil-jobtread-1400.webp" srcset="imgo/gil-jobtread-800.webp 800w, imgo/gil-jobtread-1400.webp 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px" width="1400" height="705" alt="Live jobs in JobTread: Active jobs, orders and vendor bills flowing from synced deals." loading="lazy" decoding="async" data-full="imgo/gil-jobtread-1400.webp"></picture></button>
-<figcaption class="label"><b>Live jobs in JobTread</b><span class="medium">JobTread</span><span class="note">Active jobs, orders and vendor bills flowing from synced deals.</span></figcaption>
-</figure><figure class="work rv ">
-<button type="button" class="hang" aria-label="View full size: Deal analytics"><picture><source type="image/avif" srcset="imgo/gil-dash-800.avif 800w, imgo/gil-dash-1400.avif 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px"><img src="imgo/gil-dash-1400.webp" srcset="imgo/gil-dash-800.webp 800w, imgo/gil-dash-1400.webp 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px" width="1400" height="784" alt="Deal analytics: Pipeline created, deals by stage, won and lost, and loss reasons." loading="lazy" decoding="async" data-full="imgo/gil-dash-1400.webp"></picture></button>
-<figcaption class="label"><b>Deal analytics</b><span class="medium">HubSpot</span><span class="note">Pipeline created, deals by stage, won and lost, and loss reasons.</span></figcaption>
-</figure><figure class="work rv ">
-<button type="button" class="hang" aria-label="View full size: Win rate and velocity"><picture><source type="image/avif" srcset="imgo/gil-deals-800.avif 800w, imgo/gil-deals-1400.avif 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px"><img src="imgo/gil-deals-1400.webp" srcset="imgo/gil-deals-800.webp 800w, imgo/gil-deals-1400.webp 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px" width="1400" height="1144" alt="Win rate and velocity: Monthly win rate, deal velocity, and deals missing data." loading="lazy" decoding="async" data-full="imgo/gil-deals-1400.webp"></picture></button>
-<figcaption class="label"><b>Win rate and velocity</b><span class="medium">HubSpot</span><span class="note">Monthly win rate, deal velocity, and deals missing data.</span></figcaption>
-</figure></div>
 </div>
 </section><div class="stage dark" data-stage="kulu" data-tool="hubspot" aria-hidden="true">
 <div class="pin">
@@ -380,9 +377,9 @@ dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 <div class="logo3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg></div>
 <div class="orbit"></div>
 <div class="st-copy">
-<span class="st-num">Room 3</span>
+<span class="st-num">Room 2</span>
 <span class="st-title"><span>Kulu</span></span>
-<span class="st-res"><b class="count" data-pre="$" data-n="2.6" data-dec="1" data-suf="M">$2.6M</b> pipeline and 40 meetings on a forecast leadership trusts</span>
+<span class="st-res"><b class="count" data-pre="~" data-n="23" data-dec="0" data-suf="">~23</b> internal users running on one HubSpot operating system</span>
 
 </div>
 </div>
@@ -390,10 +387,10 @@ dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 <section class="room hang-duo" id="kulu" data-tools="hubspot," aria-labelledby="kulu-h">
 <div class="room-in">
 <header class="walltext">
-<h2 id="kulu-h" class="rv"><span class="rn">3</span>Kulu</h2>
-<p class="sector rv">B2B SaaS · HubSpot Sales Hub, custom reporting</p>
-<p class="vinyl rv"><span>$2.6M pipeline and 40 meetings on a forecast leadership trusts</span></p>
-<dl class="story rv"><dt>The problem</dt><dd>Deals moved forward without the information sales leadership needed, so nobody trusted the forecast.</dd><dt>The build</dt><dd>Gated deal stages that require decision authority, timeline and ICP fit before a deal can advance, demo-to-SQL tracking, and a CCO dashboard with stage conversion and days between stages.</dd></dl>
+<h2 id="kulu-h" class="rv"><span class="rn">2</span>Kulu</h2>
+<p class="sector rv">B2B SaaS · HubSpot custom app, QuickBooks, Make.com, Claude automations</p>
+<p class="vinyl rv"><span>The business built around the product: one HubSpot operating system for about 23 users</span></p>
+<dl class="story rv"><dt>The problem</dt><dd>A SaaS company with a live product and a new COO needed the business around it: an operating model, clear department ownership, connected systems and management visibility.</dd><dt>The build</dt><dd>Built with the COO: department processes and SOPs, HubSpot as the central platform with a custom application, QuickBooks synced in, and Claude-powered automations running through Make.com.</dd></dl>
 </header>
 <div class="hangwall"><figure class="work rv lead">
 <button type="button" class="hang" aria-label="View full size: Demo to SQL dashboard"><picture><source type="image/avif" srcset="imgo/kulu-demos-800.avif 800w, imgo/kulu-demos-1400.avif 1400w" sizes="(max-width:960px) 92vw, 760px"><img src="imgo/kulu-demos-1400.webp" srcset="imgo/kulu-demos-800.webp 800w, imgo/kulu-demos-1400.webp 1400w" sizes="(max-width:960px) 92vw, 760px" width="1400" height="1145" alt="Demo to SQL dashboard: First demos per month, 106 deals tracked, 14.15% demo-to-SQL conversion." loading="lazy" decoding="async" data-full="imgo/kulu-demos-1400.webp"></picture></button>
@@ -412,15 +409,109 @@ dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 <figcaption class="label"><b>Conditional stage rules</b><span class="medium">HubSpot</span><span class="note">A deal cannot advance until the qualification fields are filled.</span></figcaption>
 </figure></div>
 </div>
+<div class="room-sc">
+<div class="scope">
+<p class="mandate rv"><b>Mandate</b>Partner directly with the COO to define how the business operates across Sales, Marketing, Project Management, Analytics, CRM, Revenue Operations and automation, then design and implement the processes, technology and controls that put that operating model into practice.</p>
+<ul class="facts rv" style="--c:4"><li><b>~23</b><span>internal users across Sales, Marketing, Operations, Administration, Analytics and Management</span></li><li><b>1</b><span>custom HubSpot application running cross-department and admin processes</span></li><li><b>7+</b><span>connected tools, including QuickBooks, Smartlead, Clay, RingCentral, DoubleTick, Gmail and PhantomBuster</span></li></ul>
+<div class="deliver">
+<div class="dg rv"><h4><span class="n">01</span>Business architecture and operating model</h4><ul><li>Defined department functions, role ownership and accountability across Sales, Marketing, Project Management, Analytics, CRM and Revenue Operations.</li><li>Designed end-to-end processes with cross-functional handoffs, dependencies and approvals.</li><li>Created SOPs so recurring work is standardised and repeatable.</li><li>Set operational KPIs, management reporting, resource planning, capacity and workload processes.</li><li>Designed customer operations across onboarding, implementation, support and customer success.</li><li>Established the finance and internal operating workflows, giving the COO one view of activity and dependencies.</li></ul></div>
+<div class="dg rv"><h4><span class="n">02</span>HubSpot architecture and custom application</h4><ul><li>Designed the CRM architecture: objects, properties, associations, record structures, reporting and workflow logic.</li><li>Built a custom HubSpot application with custom interfaces, objects, business logic and API integrations for cross-department and admin workflows.</li><li>Directed AI-assisted code generation from defined requirements and architecture, then connected, tested and deployed it.</li><li>Built sales pipeline reporting: gated deal stages, demo-to-SQL tracking and stage conversion (screens above).</li><li>Selected and configured the wider technology stack for Sales, Marketing, Operations, Analytics and management.</li><li>Set access controls, role permissions, documentation, governance and data synchronisation.</li></ul></div>
+<div class="dg rv"><h4><span class="n">03</span>Finance integration and connected systems</h4><ul><li>Synced customer and company records between QuickBooks and HubSpot.</li><li>Connected invoices, payments, revenue and transaction data.</li><li>Built finance reporting in HubSpot from the synced data.</li><li>Added workflow-driven invoice and payment status updates and other finance automation.</li><li>Connected Smartlead, Clay, RingCentral, DoubleTick, Gmail, PhantomBuster and other tools through Make.com, APIs, webhooks and custom app connections.</li></ul></div>
+<div class="dg rv"><h4><span class="n">04</span>Claude-powered automation</h4><ul><li>Orchestrated through Make.com and connected into HubSpot with custom public and private apps, using webhooks and APIs.</li><li>Prospect research, lead enrichment and sales intelligence.</li><li>Reporting support, content operations and internal task execution.</li><li>Support-ticket handling and automated resolutions.</li><li>Communication campaigns and affiliate-platform processes.</li></ul></div>
+<div class="dg rv"><h4><span class="n">05</span>Testing, deployment and enablement</h4><ul><li>Built and tested every component and workflow before it went live.</li><li>Trained the COO and department teams on the system and ways of working.</li><li>Handed the documented infrastructure over to the organisation.</li></ul></div>
+</div>
+<p class="stack rv"><b>Stack</b>HubSpot, custom HubSpot applications, QuickBooks, Smartlead, Clay, RingCentral, DoubleTick, Gmail, PhantomBuster, Make.com, Claude-powered automations, APIs, webhooks.</p>
+<p class="impact rv"><b>Business impact</b>Established the company's operating readiness around its SaaS product: centralised visibility across departments, less manual administration, faster sales execution and follow-up, better management reporting and accountability, and repeatable processes built to scale.</p>
+</div>
+</div>
+</section><div class="stage dark" data-stage="adrian-magnus" data-tool="hubspot" aria-hidden="true">
+<div class="pin">
+<div class="rings"><i></i><i></i><i></i></div>
+<div class="logo3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg></div>
+<div class="orbit"></div>
+<div class="st-copy">
+<span class="st-num">Room 3</span>
+<span class="st-title"><span>Adrian Magnus</span></span>
+<span class="st-res"><b class="count" data-pre="$" data-n="276" data-dec="0" data-suf="K">$276K</b> in total revenue over 60 days, with 20+ applications connected through HubSpot</span>
+
+</div>
+</div>
+</div>
+<section class="room hang-duo" id="adrian-magnus" data-tools="hubspot," aria-labelledby="adrian-magnus-h">
+<div class="room-in">
+<header class="walltext">
+<h2 id="adrian-magnus-h" class="rv"><span class="rn">3</span>Adrian Magnus</h2>
+<p class="sector rv">Commerce and sales operations · HubSpot, Shopify, Katana, QuickBooks and 20+ connected apps</p>
+<p class="vinyl rv"><span>$276K revenue in 60 days, up $80K, with about $27K retained from declining accounts</span></p>
+<dl class="story rv"><dt>The problem</dt><dd>Customer, company, deal and order data was spread across sales, marketing, communication, commerce, finance and operations tools.</dd><dt>The build</dt><dd>HubSpot rebuilt as the central business system: 29,000 contacts, 17,000 companies, 4,000 deals and 14,000 orders cleaned and migrated, about 80 workflows, and more than 20 applications connected.</dd></dl>
+</header>
+<div class="hangwall"><figure class="work rv lead">
+<button type="button" class="hang" aria-label="View full size: Connected apps, part 1"><picture><source type="image/avif" srcset="imgo/adrian-apps-1-800.avif 800w, imgo/adrian-apps-1-1400.avif 990w" sizes="(max-width:960px) 92vw, 760px"><img src="imgo/adrian-apps-1-1400.webp" srcset="imgo/adrian-apps-1-800.webp 800w, imgo/adrian-apps-1-1400.webp 990w" sizes="(max-width:960px) 92vw, 760px" width="990" height="876" alt="Connected apps, part 1: the HubSpot installed-apps list for Adrian Magnus, from Aircall through QuickBooks Online." loading="lazy" decoding="async" data-full="imgo/adrian-apps-1-1400.webp"></picture></button>
+<figcaption class="label"><b>Connected apps, part 1</b><span class="medium">HubSpot</span><span class="note">Aircall to QuickBooks Online: calling, enrichment, mapping, inventory, payments and finance apps.</span></figcaption>
+</figure>
+<figure class="work rv wide">
+<button type="button" class="hang" aria-label="View full size: Connected apps, part 2"><picture><source type="image/avif" srcset="imgo/adrian-apps-2-800.avif 800w, imgo/adrian-apps-2-1400.avif 990w" sizes="(max-width:960px) 92vw, 760px"><img src="imgo/adrian-apps-2-1400.webp" srcset="imgo/adrian-apps-2-800.webp 800w, imgo/adrian-apps-2-1400.webp 990w" sizes="(max-width:960px) 92vw, 760px" width="990" height="927" alt="Connected apps, part 2: the rest of the installed-apps list, including Shopify, Saleshandy and the WhatsApp integrations." loading="lazy" decoding="async" data-full="imgo/adrian-apps-2-1400.webp"></picture></button>
+<figcaption class="label"><b>Connected apps, part 2</b><span class="medium">HubSpot</span><span class="note">JustCall to WhatsApp Integration by TimelinesAI: Shopify, Saleshandy, Outfunnel and messaging apps.</span></figcaption>
+</figure></div>
+</div>
+<div class="room-sc">
+<div class="scope">
+<p class="mandate rv"><b>Mandate</b>Build and configure the central HubSpot infrastructure, clean and structure the core business data, connect the wider application ecosystem, and implement the workflows behind customer lifecycle management, sales execution, retention, commerce and reporting.</p>
+<ul class="facts rv" style="--c:4"><li><b>$276K</b><span>total revenue over 60 days</span></li><li><b>$80K</b><span>reported increase in revenue</span></li><li><b>~$27K</b><span>retained from lost and declining revenue</span></li><li><b>20+</b><span>applications connected through HubSpot</span></li><li><b>29,000</b><span>contacts cleaned and migrated</span></li><li><b>17,000</b><span>companies cleaned and structured</span></li><li><b>4,000</b><span>deals cleaned and structured</span></li><li><b>14,000</b><span>orders cleaned and integrated</span></li></ul>
+<div class="deliver">
+<div class="dg rv"><h4><span class="n">01</span>HubSpot architecture and data</h4><ul><li>Implemented HubSpot as the central business system, with the CRM architecture and operating processes around it.</li><li>Restructured customer, company, deal and order data for Sales, Marketing, Operations, Analytics and Reporting.</li><li>Built about 80 workflows coordinating processes, automation and cross-functional activity.</li><li>Synchronised records for customer lifecycle, sales activity, commerce operations and revenue visibility.</li><li>Connected Shopify and Katana Cloud Inventory data for a fuller view of products, orders and customer activity.</li></ul></div>
+<div class="dg rv"><h4><span class="n">02</span>Connected application ecosystem</h4><ul><li>Prospecting and enrichment: Apollo Enrichment, Saleshandy, Outfunnel.</li><li>Calling and messaging: Aircall, JustCall, WhatsApp Business, WhatsApp for Sales &amp; Marketing, WhatsApp Integration by TimelinesAI.</li><li>Commerce, payments and finance: Shopify, Shopify Integration by Triario, HubSpot Payments, QuickBooks Online.</li><li>Inventory and events: Katana Cloud Inventory, Popl.</li><li>Sales intelligence and mapping: Dear Lucy Sales Dashboards, Badger Maps, Map My Customers, Mapsly.</li><li>Data quality and protection: Data Audit Claude, ProBackup.</li></ul></div>
+<div class="dg rv"><h4><span class="n">03</span>Revenue and lifecycle workflows</h4><ul><li>Rebuilt sales and lifecycle processes across prospecting, enrichment, pipeline management, segmentation, retention and revenue reporting.</li><li>Prioritised accounts from customer activity and buying signals, feeding retention, reactivation, cross-sell and upsell workflows.</li><li>Automated repeat-purchase, replenishment, reactivation and declining-account processes from live order data.</li><li>Added data cleanup and sync processes to keep records consistent across HubSpot and the connected apps.</li><li>Built reporting and automation for prioritisation, customer management and revenue execution.</li></ul></div>
+</div>
+<p class="stack rv"><b>Stack</b>HubSpot, Shopify, Katana Cloud Inventory, QuickBooks Online and the connected applications listed above.</p>
+<p class="impact rv"><b>Reported outcomes</b>Over the 60-day period the business recorded $276K in total revenue, an $80K increase, and about $27K retained from accounts with lost or declining revenue. The connected CRM, lifecycle, sales, retention and operations systems supported the processes behind these outcomes.</p>
+</div>
+</div>
+</section>
+
+<div class="stage dark" data-stage="mynycdentist" data-tool="hubspot" aria-hidden="true">
+<div class="pin">
+<div class="rings"><i></i><i></i><i></i></div>
+<div class="logo3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg></div>
+<div class="orbit"></div>
+<div class="st-copy">
+<span class="st-num">Room 4</span>
+<span class="st-title"><span>MyNYCDentist</span></span>
+<span class="st-res"><b class="count" data-pre="~" data-n="80" data-dec="0" data-suf="%">~80%</b> of repetitive admin work and recurring staff queries automated</span>
+
+</div>
+</div>
+</div>
+<section class="room hang-duo" id="mynycdentist" data-tools="hubspot," aria-labelledby="mynycdentist-h">
+<div class="room-in">
+<header class="walltext">
+<h2 id="mynycdentist-h" class="rv long"><span class="rn">4</span>MyNYCDentist</h2>
+<p class="sector rv">Dental clinic · HubSpot, clinic systems, Make.com, n8n</p>
+<p class="vinyl rv"><span>About 80% of repetitive admin work and staff queries automated</span></p>
+<dl class="story rv"><dt>The problem</dt><dd>Patient, appointment, communication and billing information sat in separate clinic systems, so administrators lacked consolidated records, consistent follow-up and clear reporting.</dd><dt>The build</dt><dd>HubSpot became the central CRM, workflow and reporting layer: custom objects align the clinic's systems, APIs and webhooks keep them in sync, and patient lifecycle workflows drive follow-up.</dd></dl>
+</header>
+<div class="scope incol">
+<p class="mandate rv"><b>Mandate</b>Create HubSpot as the central CRM, workflow and reporting layer, connect the clinic's existing systems, align records across platforms and automate patient follow-up and administrative processes.</p>
+<ul class="facts rv" style="--c:4"><li><b>~80%</b><span>of repetitive administrative work and recurring staff queries automated</span></li><li><b>6</b><span>types of clinic system synchronised into HubSpot</span></li></ul>
+<div class="deliver">
+<div class="dg rv"><h4><span class="n">01</span>Central CRM and information architecture</h4><ul><li>Designed HubSpot as the central operating and visibility layer for patient and clinic information.</li><li>Built the data model: custom objects, properties and associations aligning the clinic's separate applications.</li><li>Cleaned and matched records across platforms using existing record identifiers.</li><li>Linked the clinic's internal knowledge and document storage to the relevant central records.</li></ul></div>
+<div class="dg rv"><h4><span class="n">02</span>Systems integration and synchronisation</h4><ul><li>Website inquiries and patient inquiry forms.</li><li>Appointment booking and the clinic's in-house appointment system.</li><li>Email, SMS and other communication platforms.</li><li>Telephony and communication records, synced onto the right records.</li><li>Payment and billing information for reporting.</li><li>Internal databases and operational systems, with cleanup and record matching.</li></ul></div>
+<div class="dg rv"><h4><span class="n">03</span>Patient lifecycle and workflow automation</h4><ul><li>Designed the patient lifecycle in HubSpot, with workflows for follow-up and ongoing engagement.</li><li>Configured appointment reminders and communication workflows.</li><li>Created missed-appointment and no-show alerts for administrators, backed by prioritised active lists.</li><li>Built reactivation and offer workflows for inactive patients.</li><li>Connected patient-record updates and procedure information to automated next steps.</li><li>Added task creation, staff notifications and handoffs for consistent administrative execution.</li></ul></div>
+<div class="dg rv"><h4><span class="n">04</span>Reporting and operational visibility</h4><ul><li>Combined data from previously separate systems into HubSpot dashboards across patient, appointment and operational activity.</li><li>Gave managers RevOps-level visibility across the clinic.</li><li>Connected billing and payment data to reporting and analysis.</li><li>Showed patient and operational context on each synchronised record.</li></ul></div>
+</div>
+<p class="stack rv"><b>Stack</b>HubSpot, clinic appointment and patient platforms, website and inquiry forms, email and SMS platforms, telephony, payment and billing systems, internal databases and document storage, APIs, webhooks, Make.com and n8n.</p>
+<p class="impact rv"><b>Reported outcomes</b>Automated roughly 80% of repetitive administrative work and recurring staff queries, according to the reported project outcome. Task creation, notifications, follow-up, reminders, no-show alerts and cross-system triggers replaced repeated manual coordination.</p>
+</div>
+</div>
 </section><div class="stage dark" data-stage="wadhwani" data-tool="hubspot" aria-hidden="true">
 <div class="pin">
 <div class="rings"><i></i><i></i><i></i></div>
 <div class="logo3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg></div>
 <div class="orbit"><span class="orb" style="--i:0;--n:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.66 6.897a1.299 1.299 0 0 0-1.205.765l-.642 1.44-.062-.385A1.291 1.291 0 0 0 5.27 7.648l-4.185.678A1.291 1.291 0 0 0 .016 9.807l.678 4.18a1.293 1.293 0 0 0 1.27 1.087c.074 0 .143-.01.216-.017l4.18-.678c.436-.07.784-.351.96-.723l2.933 1.307a1.304 1.304 0 0 0 .988.026c.321-.12.575-.365.716-.678l.28-.629.038.276a1.297 1.297 0 0 0 1.455 1.103l3.712-.501a1.29 1.29 0 0 0 1.03.514h4.236c.713 0 1.29-.58 1.291-1.291V9.545c0-.712-.58-1.291-1.291-1.291h-4.236c-.079 0-.155.008-.23.022a1.309 1.309 0 0 0-.275-.288c-.275-.21-.614-.3-.958-.253l-4.197.571c-.155.021-.3.07-.432.14L9.159 7.01a1.27 1.27 0 0 0-.499-.113zm-.025.705c.077 0 .159.013.24.052l2.971 1.324c-.128.238-.18.508-.142.782l.357 2.596h.002l-.745 1.672a.59.59 0 0 1-.777.296l-3.107-1.385-.004-.041-.41-2.526L8.1 7.95a.589.589 0 0 1 .536-.348zm-3.159.733c.125 0 .245.039.343.112.13.09.21.227.237.382l.234 1.446-.56 1.259a1.27 1.27 0 0 0-.026.987c.12.322.364.575.678.717l.295.131a.585.585 0 0 1-.428.314l-4.185.678a.59.59 0 0 1-.674-.485l-.678-4.18a.588.588 0 0 1 .485-.674l4.185-.678c.03-.004.064-.01.094-.01zm11.705.09a.59.59 0 0 1 .415.173 1.287 1.287 0 0 0-.416.947v4.237c0 .033.003.065.005.097l-3.55.482a.586.586 0 0 1-.66-.502l-.191-1.403.899-2.017a1.29 1.29 0 0 0-.333-1.5l3.754-.51c.026-.004.051-.004.077-.004zm1.3.532h4.227c.326 0 .588.266.588.588v4.237a.589.589 0 0 1-.588.588h-4.237a.564.564 0 0 1-.12-.013c.47-.246.758-.765.684-1.318zm-5.988.309.254.113c.296.133.43.48.296.777l-.432.97-.207-1.465a.58.58 0 0 1 .09-.395zm5.39.538.453 3.325a.583.583 0 0 1-.453.65zM6.496 11.545l.17 1.052a.588.588 0 0 1-.293-.776zm3.985 4.344a.588.588 0 0 0-.612.603c0 .358.244.61.601.61a.582.582 0 0 0 .607-.608c0-.35-.242-.605-.596-.605zm5.545 0a.588.588 0 0 0-.612.603c0 .358.245.61.602.61a.582.582 0 0 0 .606-.608c0-.35-.24-.605-.596-.605zm-8.537.018a.047.047 0 0 0-.048.047v.085c0 .026.021.047.048.047h.52l-.623.9a.052.052 0 0 0-.009.027v.027c0 .026.021.047.048.047h.815a.047.047 0 0 0 .047-.047v-.085a.047.047 0 0 0-.047-.047h-.55l.606-.9a.05.05 0 0 0 .008-.026v-.028a.047.047 0 0 0-.047-.047zm5.303 0a.047.047 0 0 0-.047.047v1.086c0 .026.02.047.047.047h.135a.047.047 0 0 0 .047-.047v-.454h.545v.454c0 .026.02.047.047.047h.134a.047.047 0 0 0 .047-.047v-1.086a.047.047 0 0 0-.047-.047h-.134a.047.047 0 0 0-.047.047v.453h-.545v-.453a.047.047 0 0 0-.047-.047zm-2.324.164c.25 0 .372.194.372.425 0 .219-.109.425-.358.426-.242 0-.375-.197-.375-.419 0-.235.108-.432.36-.432zm5.545 0c.25 0 .372.194.372.425 0 .219-.108.425-.358.426-.242 0-.374-.197-.374-.419 0-.235.108-.432.36-.432z"/></svg></span></div>
 <div class="st-copy">
-<span class="st-num">Room 4</span>
+<span class="st-num">Room 5</span>
 <span class="st-title"><span>Wadhwani Foundation</span></span>
-<span class="st-res"><b class="count" data-pre="" data-n="120000" data-dec="0" data-suf="">120,000</b> records migrated with zero duplicates</span>
+<span class="st-res"><b class="count" data-pre="" data-n="3.74" data-dec="2" data-suf="M">3.74M</b> records migrated from Zoho to HubSpot in about six weeks</span>
 
 </div>
 </div>
@@ -428,10 +519,10 @@ dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 <section class="room hang-single" id="wadhwani" data-tools="hubspot,zoho" aria-labelledby="wadhwani-h">
 <div class="room-in">
 <header class="walltext">
-<h2 id="wadhwani-h" class="rv"><span class="rn">4</span>Wadhwani Foundation</h2>
-<p class="sector rv">Nonprofit working with universities · HubSpot, Zoho CRM, data migration</p>
-<p class="vinyl rv"><span>120,000 records migrated with zero duplicates</span></p>
-<dl class="story rv"><dt>The problem</dt><dd>Institute and program data sat in Zoho with no clean hierarchy, and a migration risked duplicating thousands of records.</dd><dt>The build</dt><dd>A Zoho to HubSpot migration matched on source record IDs, with 200+ custom properties, parent and child institutions, and a deal record that holds 90% of institute data in one place.</dd></dl>
+<h2 id="wadhwani-h" class="rv long"><span class="rn">5</span>Wadhwani Foundation</h2>
+<p class="sector rv">Global education nonprofit · Zoho One to HubSpot, custom React platform, n8n</p>
+<p class="vinyl rv"><span>3.74 million records migrated into a three-layer HubSpot build in about six weeks</span></p>
+<dl class="story rv"><dt>The problem</dt><dd>A heavily customised Zoho One environment held fragmented data and workflows across six cohorts and three program modules, spanning institutions, decision-makers and learners.</dd><dt>The build</dt><dd>A HubSpot architecture that mirrors the foundation's three layers: 400+ custom fields mapped, history migrated in validated batches, and the custom React program platform synced through a private app and n8n.</dd></dl>
 </header>
 <div class="hangwall"><figure class="work rv lead">
 <button type="button" class="hang" aria-label="View full size: Custom deal record"><picture><source type="image/avif" srcset="imgo/wad-deal-800.avif 800w, imgo/wad-deal-1400.avif 1400w" sizes="(max-width:960px) 92vw, 760px"><img src="imgo/wad-deal-1400.webp" srcset="imgo/wad-deal-800.webp 800w, imgo/wad-deal-1400.webp 1400w" sizes="(max-width:960px) 92vw, 760px" width="1012" height="1132" alt="Custom deal record: Forecast, campaign tracking and tactics captured on one record." loading="lazy" decoding="async" data-full="imgo/wad-deal-1400.webp"></picture></button>
@@ -441,6 +532,21 @@ dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 <figcaption class="label"><b>Parent organisations</b><span class="medium">HubSpot</span><span class="note">Universities listed with their associated institutes.</span></figcaption>
 </figure></div>
 </div>
+<div class="room-sc">
+<div class="scope">
+<p class="mandate rv"><b>Mandate</b>Replace the customised Zoho One environment with a HubSpot architecture that represents the foundation's multi-layer institutional ecosystem: consolidate data and history, rebuild the CRM structures, connect the custom program platform and implement scalable cross-department workflows and reporting.</p>
+<ul class="facts rv" style="--c:4"><li><b>3.74M</b><span>records cleaned, mapped, validated and migrated</span></li><li><b>120,000</b><span>boards, universities, foundations and top-layer corporations</span></li><li><b>780,000</b><span>colleges, businesses, government and nonprofit or for-profit institutions</span></li><li><b>2.84M</b><span>students and contacts: applicants, prospects, inactive, waitlisted and SPOCs</span></li><li><b>400+</b><span>custom fields and properties mapped</span></li><li><b>65%</b><span>of administrative work automated across departments</span></li><li><b>6 weeks</b><span>migration, implementation and handover</span></li><li><b>6 / 3</b><span>cohorts and program modules rebuilt into the new structure</span></li></ul>
+<div class="deliver">
+<div class="dg rv"><h4><span class="n">01</span>Three-layer data architecture</h4><ul><li>Rebuilt the data model as three connected layers that keep institutions, decision-makers, students and program participation linked.</li><li>Structured institutions across educational boards, universities, colleges, foundations, corporations, businesses, government bodies and nonprofit or for-profit organisations.</li><li>Organised contacts across enrolled students, applicants, prospects, inactive students, waitlisted participants and institutional SPOCs.</li><li>Rebuilt parent-to-child relationships between organisations, institutions, stakeholders and students.</li></ul></div>
+<div class="dg rv"><h4><span class="n">02</span>Cleanup, mapping and migration</h4><ul><li>Cleaned, normalised, matched and deduplicated source data before migration.</li><li>Mapped and transformed more than 400 custom fields and properties.</li><li>Preserved parent and child company relationships, such as universities and their colleges.</li><li>Migrated historical engagement, activity and communication records from Zoho.</li><li>Kept record ownership where it applied and updated owners to match internal changes.</li><li>Used AI-assisted data preparation, then controlled bulk imports in batches with custom formulas and validation checks.</li></ul></div>
+<div class="dg rv"><h4><span class="n">03</span>Migration engineering and platform integration</h4><ul><li>Replaced Zoho Deluge logic with HubSpot custom functions, workflows and properties.</li><li>Built a HubSpot private app and API integration with the foundation's custom React platform for courses, coaching and program operations.</li><li>Implemented webhooks and two-way sync between HubSpot and that platform, orchestrated in n8n.</li><li>Added transformation logic, error handling, migration logging, reconciliation and validation checks.</li><li>Cross-checked every batch against Zoho and the custom platform.</li></ul></div>
+<div class="dg rv"><h4><span class="n">04</span>CRM and departmental transformation</h4><ul><li>Rebuilt Contacts, Companies and Deals with custom modules, properties, pipelines and views per layer, cohort and program module.</li><li>Designed lifecycle, pipeline, qualification, lead routing, follow-up, automation and forecasting.</li><li>Tied go-to-market strategy to RevOps: campaigns, segmentation, nurture, attribution, forms and lead capture.</li><li>Re-engineered Operations and Customer Success processes: tasks, handoffs, approvals and SOPs.</li><li>Built dashboards, KPIs, permissions, governance and executive reporting by role.</li></ul></div>
+<div class="dg rv"><h4><span class="n">05</span>Deployment, training and handover</h4><ul><li>Architected and executed the migration and implementation personally, with minimal AI assistance.</li><li>Completed the Zoho replacement, HubSpot build, migration, validation and departmental rollout in about six weeks.</li><li>Trained departments, users, the CRM administrator and marketing leadership.</li><li>Handed over the configured CRM, reporting, workflows and processes.</li></ul></div>
+</div>
+<p class="stack rv"><b>Stack</b>Zoho One, HubSpot, custom React program platform, HubSpot private apps and APIs, webhooks, n8n, custom HubSpot functions, properties and workflows, AI-assisted data preparation, batch migration and validation formulas.</p>
+<p class="impact rv"><b>Reported outcomes</b>The finished environment automated about 65% of administrative work across departments, consolidated fragmented records and reporting, improved data quality and stakeholder visibility, standardised cross-department processes and made role-relevant historical and operational information available in HubSpot records, views and dashboards.</p>
+</div>
+</div>
 </section>
 
 <div class="stage dark" data-stage="outbound" data-tool="smartlead" aria-hidden="true">
@@ -449,9 +555,9 @@ dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 <div class="logo3d"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.4" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" font-family="Archivo,sans-serif">SL</text></svg></div>
 <div class="orbit"><span class="orb" style="--i:0;--n:2"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.4" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" font-family="Archivo,sans-serif">IN</text></svg></span><span class="orb" style="--i:1;--n:2"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.4" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" font-family="Archivo,sans-serif">DR</text></svg></span></div>
 <div class="st-copy">
-<span class="st-num">Room 5</span>
-<span class="st-title"><span>Outbound</span></span>
-<span class="st-res"><b class="count" data-pre="" data-n="218" data-dec="0" data-suf="">218</b> presentations booked for Elev8 Media in 30 days</span>
+<span class="st-num">Room 6</span>
+<span class="st-title"><span>Elev8 Media</span></span>
+<span class="st-res"><b class="count" data-pre="" data-n="218" data-dec="0" data-suf="">218</b> sales presentations booked for Elev8 Media in 30 days, supporting $153K in revenue</span>
 
 </div>
 </div>
@@ -459,9 +565,9 @@ dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 <section class="room hang-salon" id="outbound" data-tools="smartlead,instantly,dripify" aria-labelledby="outbound-h">
 <div class="room-in">
 <header class="walltext">
-<h2 id="outbound-h" class="rv"><span class="rn">5</span>Outbound: booked, not replied</h2>
-<p class="sector rv">Elev8 Media and other programs · Smartlead, Instantly, Dripify</p>
-<p class="vinyl rv"><span>218 presentations booked for Elev8 Media in 30 days, with $153K in pipeline</span></p>
+<h2 id="outbound-h" class="rv"><span class="rn">6</span>Elev8 Media: booked, not replied</h2>
+<p class="sector rv">Media and marketing agency · HubSpot, Apollo, Clay, Smartlead, Instantly, Dripify</p>
+<p class="vinyl rv"><span>218 sales presentations booked and $153K in revenue supported in 30 days</span></p>
 <dl class="story rv"><dt>Why replies aren't the metric</dt><dd>Every email sends prospects to a funnel page with a booking calendar, and the meeting is booked on that page. Reply rate stays low by design; click-through to the funnel and meetings booked there are the numbers that count. Across campaigns that meant 20.85% of openers clicking through on 963 sends, up to 76% on a tightly targeted segment, and a 30.1% LinkedIn acceptance rate on 1,747 leads.</dd></dl>
 <ol class="how rv">
 <li><span><b>Targeted list.</b> ICP filters in Apollo and Clay, enrolled in throttled batches, highest-scored leads first.</span></li>
@@ -492,11 +598,68 @@ dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 <figcaption class="label"><b>Personalised sequence</b><span class="medium">Instantly</span><span class="note">Multi-step sequence with variants and three-day spacing.</span></figcaption>
 </figure></div>
 </div>
+<div class="room-sc">
+<div class="scope">
+<p class="mandate rv"><b>Mandate</b>Modernise the company's acquisition process and make HubSpot the central operating environment for Sales, Marketing, Operations and reporting, connecting lead generation through sales presentation booking and cross-department execution.</p>
+<ul class="facts rv" style="--c:4"><li><b>218</b><span>sales presentations booked in 30 days</span></li><li><b>$153K</b><span>revenue supported over the same 30 days</span></li><li><b>4</b><span>systems connected to HubSpot: Xero, DocuSign, Zapier and Mailchimp</span></li></ul>
+<div class="deliver">
+<div class="dg rv"><h4><span class="n">01</span>Acquisition strategy and lead generation</h4><ul><li>Defined ideal customer profiles, target audiences and market segments.</li><li>Rebuilt prospect sourcing, enrichment, validation, qualification, outreach and lead generation.</li><li>Moved prospect information and activity into the CRM for central visibility and follow-up.</li><li>Designed handoffs from outreach to qualification, sales follow-up and presentation booking.</li><li>Tied acquisition to pipelines and reporting so teams can see lead progress and next actions.</li></ul></div>
+<div class="dg rv"><h4><span class="n">02</span>HubSpot CRM and sales infrastructure</h4><ul><li>Implemented HubSpot as the central CRM and sales operating system.</li><li>Configured sales pipelines, lifecycle processes, automation, follow-up sequences and sales procedures.</li><li>Managed leads, conversations, opportunities and follow-up in one environment.</li><li>Reported on lead management, sales activity, presentations and pipeline progression.</li></ul></div>
+<div class="dg rv"><h4><span class="n">03</span>Agency operations and cross-department workflows</h4><ul><li>Made HubSpot the system for Sales, Marketing, Operations, Administration and Management processes and reporting.</li><li>Optimised SOPs and coordinated teams through shared records, alerts, workflows and handoffs.</li><li>Built workflows for ownership, task visibility, approvals, alerts and management reporting.</li><li>Managed execution through the operating processes set up in HubSpot, then tested and tuned workflows and SOPs.</li></ul></div>
+<div class="dg rv"><h4><span class="n">04</span>Integrations and connected systems</h4><ul><li>Xero for finance connectivity and visibility.</li><li>DocuSign for document and commercial processes.</li><li>Zapier for workflow and application connectivity.</li><li>Mailchimp tied into the CRM and marketing process.</li></ul></div>
+</div>
+<p class="stack rv"><b>Stack</b>HubSpot, Xero, DocuSign, Zapier, Mailchimp, Apollo, Clay, Smartlead, Instantly, Dripify.</p>
+<p class="impact rv"><b>Reported outcomes</b>The company's sales team handled closing. The systems supported prospecting, enrichment, qualification, outreach, CRM follow-up, sales enablement and pipeline visibility across 218 booked presentations and $153K in revenue over 30 days.</p>
+</div>
+</div>
+</section>
+
+<div class="stage dark" data-stage="gillespie" data-tool="hubspot" aria-hidden="true">
+<div class="pin">
+<div class="rings"><i></i><i></i><i></i></div>
+<div class="logo3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg></div>
+<div class="orbit"><span class="orb" style="--i:0;--n:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6"/></svg></span></div>
+<div class="st-copy">
+<span class="st-num">Room 7</span>
+<span class="st-title"><span>Gillespie Landscape</span></span>
+<span class="st-res"><b class="count" data-pre="$" data-n="4.5" data-dec="1" data-suf="M">$4.5M</b> in pipeline tracked, first call to finished job</span>
+
+</div>
+</div>
+</div>
+<section class="room hang-duo" id="gillespie" data-tools="hubspot,n8n" aria-labelledby="gillespie-h">
+<div class="room-in">
+<header class="walltext">
+<h2 id="gillespie-h" class="rv"><span class="rn">7</span>Gillespie Landscape</h2>
+<p class="sector rv">Design-build landscaping · HubSpot, JobTread, n8n</p>
+<p class="vinyl rv"><span>$4.5M in pipeline tracked from first call to finished job</span></p>
+<dl class="story rv"><dt>The problem</dt><dd>Leads, designs and construction jobs lived in separate tools, so deals stalled in the handoff between sales and the build crew.</dd><dt>The build</dt><dd>An 11-stage HubSpot pipeline with required fields at each stage, a two-way n8n sync that creates the JobTread customer, location and job the moment a deal is ready to build, and dashboards for win rate and deal velocity.</dd></dl>
+</header>
+<div class="hangwall"><figure class="work rv lead">
+<button type="button" class="hang" aria-label="View full size: Gated sales pipeline"><picture><source type="image/avif" srcset="imgo/hs-pipeline-800.avif 800w, imgo/hs-pipeline-1400.avif 1400w" sizes="(max-width:960px) 92vw, 760px"><img src="imgo/hs-pipeline-1400.webp" srcset="imgo/hs-pipeline-800.webp 800w, imgo/hs-pipeline-1400.webp 1400w" sizes="(max-width:960px) 92vw, 760px" width="1400" height="784" alt="Gated sales pipeline: Stage probabilities and conditional required properties at every step." loading="lazy" decoding="async" data-full="imgo/hs-pipeline-1400.webp"></picture></button>
+<figcaption class="label"><b>Gated sales pipeline</b><span class="medium">HubSpot</span><span class="note">Stage probabilities and conditional required properties at every step.</span></figcaption>
+</figure><figure class="work rv ">
+<button type="button" class="hang" aria-label="View full size: Sales dashboard"><picture><source type="image/avif" srcset="imgo/gil-sales-800.avif 800w, imgo/gil-sales-1400.avif 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px"><img src="imgo/gil-sales-1400.webp" srcset="imgo/gil-sales-800.webp 800w, imgo/gil-sales-1400.webp 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px" width="1400" height="1117" alt="Sales dashboard: $4.1M in new pipeline created, deals by stage, won and lost by month." loading="lazy" decoding="async" data-full="imgo/gil-sales-1400.webp"></picture></button>
+<figcaption class="label"><b>Sales dashboard</b><span class="medium">HubSpot</span><span class="note">$4.1M in new pipeline created, deals by stage, won and lost by month.</span></figcaption>
+</figure><figure class="work rv ">
+<button type="button" class="hang" aria-label="View full size: HubSpot to JobTread sync"><picture><source type="image/avif" srcset="imgo/n8n-jobtread-800.avif 800w, imgo/n8n-jobtread-1400.avif 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px"><img src="imgo/n8n-jobtread-1400.webp" srcset="imgo/n8n-jobtread-800.webp 800w, imgo/n8n-jobtread-1400.webp 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px" width="1400" height="695" alt="HubSpot to JobTread sync: A deal ready for construction creates the JobTread customer, location and job, then writes back." loading="lazy" decoding="async" data-full="imgo/n8n-jobtread-1400.webp"></picture></button>
+<figcaption class="label"><b>HubSpot to JobTread sync</b><span class="medium">n8n</span><span class="note">A deal ready for construction creates the JobTread customer, location and job, then writes back.</span></figcaption>
+</figure><figure class="work rv ">
+<button type="button" class="hang" aria-label="View full size: Live jobs in JobTread"><picture><source type="image/avif" srcset="imgo/gil-jobtread-800.avif 800w, imgo/gil-jobtread-1400.avif 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px"><img src="imgo/gil-jobtread-1400.webp" srcset="imgo/gil-jobtread-800.webp 800w, imgo/gil-jobtread-1400.webp 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px" width="1400" height="705" alt="Live jobs in JobTread: Active jobs, orders and vendor bills flowing from synced deals." loading="lazy" decoding="async" data-full="imgo/gil-jobtread-1400.webp"></picture></button>
+<figcaption class="label"><b>Live jobs in JobTread</b><span class="medium">JobTread</span><span class="note">Active jobs, orders and vendor bills flowing from synced deals.</span></figcaption>
+</figure><figure class="work rv ">
+<button type="button" class="hang" aria-label="View full size: Deal analytics"><picture><source type="image/avif" srcset="imgo/gil-dash-800.avif 800w, imgo/gil-dash-1400.avif 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px"><img src="imgo/gil-dash-1400.webp" srcset="imgo/gil-dash-800.webp 800w, imgo/gil-dash-1400.webp 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px" width="1400" height="784" alt="Deal analytics: Pipeline created, deals by stage, won and lost, and loss reasons." loading="lazy" decoding="async" data-full="imgo/gil-dash-1400.webp"></picture></button>
+<figcaption class="label"><b>Deal analytics</b><span class="medium">HubSpot</span><span class="note">Pipeline created, deals by stage, won and lost, and loss reasons.</span></figcaption>
+</figure><figure class="work rv ">
+<button type="button" class="hang" aria-label="View full size: Win rate and velocity"><picture><source type="image/avif" srcset="imgo/gil-deals-800.avif 800w, imgo/gil-deals-1400.avif 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px"><img src="imgo/gil-deals-1400.webp" srcset="imgo/gil-deals-800.webp 800w, imgo/gil-deals-1400.webp 1400w" sizes="(max-width:600px) 92vw, (max-width:960px) 46vw, 380px" width="1400" height="1144" alt="Win rate and velocity: Monthly win rate, deal velocity, and deals missing data." loading="lazy" decoding="async" data-full="imgo/gil-deals-1400.webp"></picture></button>
+<figcaption class="label"><b>Win rate and velocity</b><span class="medium">HubSpot</span><span class="note">Monthly win rate, deal velocity, and deals missing data.</span></figcaption>
+</figure></div>
+</div>
 </section>
 
 <section id="collection" data-tools="hubspot,gohighlevel,n8n,make,zapier,salesforce" aria-labelledby="collection-h">
 <div class="wrap collection-head" style="padding-right:clamp(70px,7vw,96px)">
-<h2 id="collection-h" class="collection-h rv"><span class="rn">6</span>Study collection</h2>
+<h2 id="collection-h" class="collection-h rv"><span class="rn">8</span>Study collection</h2>
 <p class="lede rv">More client builds, one platform at a time: routing, dashboards, sync rules and AI-assisted follow-up.</p>
 </div>
 <div class="stage light" data-stage="bay-hubspot" data-tool="hubspot" aria-hidden="true">
@@ -639,8 +802,8 @@ dialog img{display:block;max-width:100%;max-height:82vh;margin:0 auto}
 
 <section class="sect dark" id="checklist" data-tools="" aria-labelledby="checklist-h"><div class="wrap">
 <h2 id="checklist-h" class="rv">Checklist of results</h2>
-<p class="lede rv">Eight clients, each result measured in the client's CRM after the system went live.</p>
-<table><thead><tr><th scope="col">Client</th><th scope="col">What was built</th><th scope="col">Result</th></tr></thead><tbody><tr class="rv"><th scope="row">MyNYCDentist</th><td>HubSpot connected to Dentrix through n8n middleware; 4,830 dormant patients activated</td><td class="res">$163K booked in 60 days</td></tr><tr class="rv"><th scope="row"><a href="#gienic">Gienic</a></th><td>Zoho CRM, Flow and Analytics rebuild with a win-back system</td><td class="res">$140K MRR recovered in 60 days</td></tr><tr class="rv"><th scope="row">MV3 Marketing</th><td>AI agents across voice, SMS and email, orchestrated in n8n</td><td class="res">$248K attributed in 60 days</td></tr><tr class="rv"><th scope="row"><a href="#outbound">Elev8 Media</a></th><td>Apollo outbound into HubSpot, single-CTA emails to funnel pages</td><td class="res">218 presentations, $153K pipeline in 30 days</td></tr><tr class="rv"><th scope="row"><a href="#kulu">Kulu</a></th><td>HubSpot RevOps for B2B SaaS: gated stages, demo-to-SQL tracking</td><td class="res">$2.6M pipeline, 40 meetings</td></tr><tr class="rv"><th scope="row">Liquid Peak</th><td>Outbound and CRM for B2B financial services</td><td class="res">$387K pipeline, 40 meetings in month one</td></tr><tr class="rv"><th scope="row"><a href="#gillespie">Gillespie Landscape</a></th><td>11-stage HubSpot pipeline with two-way JobTread sync</td><td class="res">$4.5M tracked</td></tr><tr class="rv"><th scope="row"><a href="#wadhwani">Wadhwani Foundation</a></th><td>Zoho to HubSpot migration, 200+ custom properties</td><td class="res">120,000 records, zero duplicates</td></tr></tbody></table>
+<p class="lede rv">Nine clients, each result measured in the client's CRM after the system went live.</p>
+<table><thead><tr><th scope="col">Client</th><th scope="col">What was built</th><th scope="col">Result</th></tr></thead><tbody><tr class="rv"><th scope="row"><a href="#gienic">Gienic</a></th><td>Zoho One rebuild: WooCommerce and Xero sync, about 80 workflows, win-back system</td><td class="res">$140K MRR recovered in 90 days, $488K revenue</td></tr><tr class="rv"><th scope="row"><a href="#kulu">Kulu</a></th><td>COO operating model, custom HubSpot app, QuickBooks sync, Claude-powered automations</td><td class="res">One operating system for ~23 users</td></tr><tr class="rv"><th scope="row"><a href="#adrian-magnus">Adrian Magnus</a></th><td>HubSpot as the central system: 64,000 records cleaned, 20+ connected apps, about 80 workflows</td><td class="res">$276K revenue in 60 days, up $80K</td></tr><tr class="rv"><th scope="row"><a href="#mynycdentist">MyNYCDentist</a></th><td>HubSpot as the central CRM, joined to the clinic systems through APIs, webhooks, Make.com and n8n</td><td class="res">~80% of repetitive admin work automated</td></tr><tr class="rv"><th scope="row"><a href="#wadhwani">Wadhwani Foundation</a></th><td>Zoho to HubSpot rebuild, three-layer data model, 400+ fields, custom React platform sync</td><td class="res">3.74M records in 6 weeks, 65% of admin work automated</td></tr><tr class="rv"><th scope="row"><a href="#outbound">Elev8 Media</a></th><td>HubSpot acquisition system: outbound, single-CTA funnel emails, Xero, DocuSign, Zapier, Mailchimp</td><td class="res">218 presentations booked, $153K revenue supported in 30 days</td></tr><tr class="rv"><th scope="row">MV3 Marketing</th><td>AI agents across voice, SMS and email, orchestrated in n8n</td><td class="res">$248K attributed in 60 days</td></tr><tr class="rv"><th scope="row">Liquid Peak</th><td>Outbound and CRM for B2B financial services</td><td class="res">$387K pipeline, 40 meetings in month one</td></tr><tr class="rv"><th scope="row"><a href="#gillespie">Gillespie Landscape</a></th><td>11-stage HubSpot pipeline with two-way JobTread sync</td><td class="res">$4.5M tracked</td></tr></tbody></table>
 </div></section>
 
 <section class="sect" id="credentials" aria-labelledby="cred-h"><div class="wrap">
@@ -689,6 +852,10 @@ if(!reduce&&'IntersectionObserver' in window){
  const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}},{rootMargin:'0px 0px -8% 0px'});
  D.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.setProperty('--d',Math.min(sib.indexOf(el),6)*0.08+'s');io.observe(el)});
 }
+/* sticky wall text only when it fits the viewport */
+const walls=[...D.querySelectorAll('.walltext')];
+const fitWalls=()=>walls.forEach(w=>{w.classList.remove('tall');w.classList.toggle('tall',w.offsetHeight>innerHeight-120)});
+addEventListener('resize',fitWalls);addEventListener('load',fitWalls);fitWalls();
 /* tool index + rail state */
 const tiles={};D.querySelectorAll('.index a').forEach(a=>tiles[a.dataset.tool]=a);
 const navs=[...D.querySelectorAll('.rail nav a')];
