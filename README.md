@@ -8,11 +8,14 @@ A walk-through of real client builds in HubSpot, Zoho, GoHighLevel and Salesforc
 
 - **The reporting wall:** 11 client dashboards (HubSpot, Zoho Analytics, Salesforce) in a scroll-driven 3D carousel.
 - **Client rooms:**
-  - Gienic (Zoho): $140K MRR recovered in 60 days
+  - Gienic (Zoho One, WooCommerce, Xero): $140K MRR recovered within 90 days, $488K revenue
   - Gillespie Landscape (HubSpot, JobTread, n8n): $4.5M pipeline tracked
-  - Kulu (HubSpot SaaS RevOps): $2.6M pipeline, 40 meetings
-  - Wadhwani Foundation (Zoho to HubSpot migration): 120,000 records, zero duplicates
-  - Outbound (Smartlead, Instantly, Dripify): 218 presentations booked in 30 days
+  - Kulu (HubSpot custom app, QuickBooks, Make.com, Claude automations): operating system for about 23 users
+  - Adrian Magnus (HubSpot, 20+ connected apps): $276K revenue in 60 days, up $80K
+  - MyNYCDentist (HubSpot, clinic systems, Make.com, n8n): about 80% of repetitive admin work automated
+  - Wadhwani Foundation (Zoho One to HubSpot, custom React platform, n8n): 3.74M records migrated in 6 weeks
+  - Elev8 Media (HubSpot, Smartlead, Instantly, Dripify): 218 presentations booked, $153K revenue supported in 30 days
+  - Each room ends with a scope block: mandate, headline numbers, numbered deliverables, stack and reported outcome.
 - **Study collection:** more builds grouped by platform: HubSpot, GoHighLevel, n8n, Make, Zapier and Salesforce.
 - **Results checklist, credentials and visitor questions.**
 
